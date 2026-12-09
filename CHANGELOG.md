@@ -1,0 +1,39 @@
+# Changelog
+
+## 10.1.0 — 2026-12-10
+Visual redesign only (no API or data changes).
+- New look designed in Figma: flat navy surfaces, royal blue header, green actions, amber for expected times.
+- Manrope text font and JetBrains Mono chips for train and station codes (both self-hosted, OFL licensed). Hindi keeps Noto Devanagari.
+- Home screen: one journey card (From / swap / To / date), train search bar, simple tool list, recent searches list.
+- Line icons, underline tabs, outline filters, quieter cards and status pills.
+- Service worker cache bumped to rail-traffic-v101 (includes the new fonts).
+- New optional `RAILRADAR_DAILY_LIMIT` daily budget for test groups; `/health` now reports today's upstream call count. Added `TESTERS.md`.
+
+## 10.0.0 — 2026-12-10
+**Architecture**
+- Backend moved from a single `node:http` handler to **Express 5** with separate routers (`routes/stations.js`, `trains.js`, `live.js`, `pnr.js`) and services (`services/railway-api.js`, `station-service.js`, `train-service.js`, `live-tracking.js`, `pnr-service.js`). *Consequence:* Render now needs `npm install` as its build command.
+- RailRadar stays the only data source, with the same `RAILRADAR_API_KEY` and `ALLOWED_ORIGIN` configuration. The v9.8 accuracy logic (`accuracy`, `nearby`, `normalize`, `railradar`, `station-window`) is kept unchanged under `services/`, and its 34 original tests still pass.
+- Removed the unused `railkit.mjs` and `railkit-data.mjs` (never imported; RailKit is not allowed) and the unused `demo.js`.
+- Frontend rewritten as one SPA (`app.js`) with hash routes. Static assets moved to `assets/` and `vendor/`.
+
+**New features**
+- Premium navy / royal-blue home screen with a centred "Rail Traffic" title, From → To with swap, Train Search, Boarding Date and a large green Find Trains button. Feature grid: Live Train, Live Station, Station Search, PNR, Coach/Berth, Train Between Stations, Trip Planner. Bottom navigation: Home, Search, Live, Station, More.
+- Station autocomplete by name, code or city, with keyboard navigation, recent stations and de-duplication.
+- Find Trains results show times, duration, distance and halts, plus running days. The journey start date is derived from the boarding day.
+- Train details: full route with arrival/departure, halt minutes, day, distance, segment km and platform.
+- Live Train Status: current / last reported location, previous / next station, next halt with expected times, delay, speed, travelled / remaining distance, a progress bar and a timeline (passed / current / next halt / upcoming). Actual and estimated times are marked separately. Auto refresh every 60 s, plus a manual refresh.
+- **Live Train Map** (Leaflet + OSM): route line, station markers, a train marker with a direction arrow, and labelled positions (reported / ESTIMATED / last station).
+- **Live Station** tabs: *Arrivals / Departures* (filters Arriving, Departing, Delayed, On time) and **Non-Stop Trains**, which shows only trains confirmed by their own live position, with a map.
+- **Train Between Stations (running now)**, in both directions, verified per train.
+- **Trip Planner**: direct trains plus one-change itineraries from `POST /journeys/plan`.
+- **PNR Status** via RailRadar `/pnr/{pnr}`. It is never cached, passenger names are stripped, and an official-site button is included.
+- Trains Behind: default radius changed to 50 km (100 km is still available).
+- Search history keeps 15 entries, de-duplicated, with Clear. Recent stations are remembered.
+- A "Waking the server…" banner covers Render spin-down. A banner also appears when the API key is missing.
+- Theme and language settings, a server address setting and links to the official sites.
+
+**Quality**
+- 63 automated tests. `npm run check` syntax-checks every JS file.
+
+## 9.8.0 and earlier
+See the previous repository history (home redesign, Live Station v9.8, behind-train accuracy rules).
