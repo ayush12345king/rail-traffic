@@ -1,5 +1,5 @@
 // App-shell service worker. API responses and map tiles are never cached here.
-const CACHE = 'rail-traffic-v101';
+const CACHE = 'rail-traffic-v102';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'api.js', 'i18n.js', 'map.js', 'config.js', 'manifest.json',
   'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/images/brand-logo.png',
   'assets/fonts/hindi-regular.woff2', 'assets/fonts/hindi-bold.woff2', 'assets/fonts/manrope-400.woff2', 'assets/fonts/manrope-600.woff2', 'assets/fonts/manrope-700.woff2', 'assets/fonts/manrope-800.woff2', 'assets/fonts/jetbrains-mono-700.woff2', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css'];

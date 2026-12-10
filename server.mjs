@@ -10,7 +10,7 @@ import { googleMap } from './services/maps.js';
 import { satelliteTile, imageryConfig } from './services/tiles.js';
 import { usage } from './services/railway-api.js';
 
-export const VERSION = '10.1.0';
+export const VERSION = '10.2.0';
 const ROOT = new URL('.', import.meta.url).pathname;
 
 export function allowedOrigins() {

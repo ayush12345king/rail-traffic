@@ -1,4 +1,4 @@
-# Rail Traffic India – Indian Rail Live · v10.1.0
+# Rail Traffic India – Indian Rail Live · v10.2.0
 
 Live Indian Railways tracking web app: Find Trains between stations, Live Train Status with route timeline and map, Live Station (next 4 hours) with **Non-Stop trains**, Trains Behind, Trains Running Between Stations, Trip Planner, Coach / Berth position, PNR status and search history. English / हिंदी, dark & light theme, installable PWA.
 
@@ -60,7 +60,7 @@ rail-traffic/
 
 Create a new **public** repository named `rail-traffic` on your account (GitHub Pages is free only for public repositories). Leave "Add a README" unticked.
 
-1. Unzip `rail-traffic-v10.1.0.zip`. Open the `rail-traffic` folder.
+1. Unzip `rail-traffic-v10.2.0.zip`. Open the `rail-traffic` folder.
 2. In the new repository, click **uploading an existing file** (or **Add file → Upload files**). Select **everything inside** the `rail-traffic` folder, files *and* folders, and drag it in. Commit to `main`.
 3. Check that `index.html`, `server.mjs` and `package.json` sit at the top of the repository, not inside a `rail-traffic/` sub-folder.
 4. **GitHub Pages:** Settings → Pages → Source *Deploy from a branch* → branch `main`, folder `/ (root)`. The site is `https://ayush12345king.github.io/rail-traffic/`.
@@ -77,7 +77,7 @@ Existing service: open it → **Settings**:
 
 New service: Render → New → Web Service → connect the GitHub repo → Runtime Node → the same commands (or use the included `render.yaml` Blueprint).
 
-Check: open `https://<your-service>.onrender.com/health` → `{"ok":true,"version":"10.1.0","railradarConfigured":true}`. If `railradarConfigured` is `false`, the key is missing.
+Check: open `https://<your-service>.onrender.com/health` → `{"ok":true,"version":"10.2.0","railradarConfigured":true}`. If `railradarConfigured` is `false`, the key is missing.
 
 **Free-instance spin-down:** a sleeping Render instance takes up to ~1 minute to wake. The app calls `/health` on load, shows "Waking the server…" while waiting and uses 75–90 s timeouts, so the first request succeeds after wake-up.
 
@@ -138,6 +138,6 @@ node tests/dev-fixture-server.mjs   # UI preview with SYNTHETIC test data (never
 
 ## 8. Version & changelog
 
-See `CHANGELOG.md`. Current: **10.1.0** (backend health reports `10.1.0`).
+See `CHANGELOG.md`. Current: **10.2.0** (backend health reports `10.2.0`).
 
 *Not an official Indian Railways app. Data: RailRadar. Map data © OpenStreetMap contributors. Leaflet © its authors (BSD-2). Noto Sans Devanagari (OFL).*

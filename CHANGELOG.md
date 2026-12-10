@@ -1,5 +1,15 @@
 # Changelog
 
+## 10.2.0 — 2026-12-10
+Home screen rebuilt to match the owner's mockup; same data, no new API calls.
+- Navy glass look: translucent cards over a navy-to-indigo backdrop, glowing active tile, glass header and bottom nav with a lit active tab.
+- Header: menu button, round logo badge, "Rail Traffic India / Indian Rail Live".
+- Journey card: From / To fields with pins and city tags, swap button, boarding date with Today / Tomorrow / calendar chips, big FIND TRAINS button.
+- Six illustrated tiles: Live Train Status, Live Station Board, PNR Status, Train Schedule (opens the train's Route tab), Coach / Berth, Trip Planner. Station Search and Trains Between stay in More.
+- "Live Tracked Trains" shows the last live status you opened on this device, with its update time. It is never invented and makes no extra API call.
+- Recent searches as chips. The train-number search bar moved off the home screen; it is still on the Search and Live tabs.
+- Service worker cache rail-traffic-v102.
+
 ## 10.1.0 — 2026-12-10
 Visual redesign only (no API or data changes).
 - New look designed in Figma: flat navy surfaces, royal blue header, green actions, amber for expected times.

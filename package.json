@@ -1,6 +1,6 @@
 {
   "name": "rail-traffic-india",
-  "version": "10.1.0",
+  "version": "10.2.0",
   "description": "Rail Traffic India – Indian Rail Live: live train status, live station, non-stop trains, maps, coach position and PNR using the RailRadar API.",
   "private": true,
   "type": "module",

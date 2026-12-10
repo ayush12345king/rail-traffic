@@ -3,5 +3,5 @@
 // (e.g. https://rail-traffic.onrender.com/), the same origin is used automatically.
 window.RAIL_CONFIG = {
   apiBase: 'https://rail-traffic.onrender.com',
-  version: '10.1.0',
+  version: '10.2.0',
 };

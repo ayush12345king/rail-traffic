@@ -58,6 +58,19 @@ const icon = {
   live: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>',
   swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M21 16l-4 4-4-4"/></svg>',
   refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s-7-6.6-7-12a7 7 0 0 1 14 0c0 5.4-7 12-7 12zm0-9.2a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6z" fill-rule="evenodd"/></svg>',
+  calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>',
+  trainSide: '<svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h20.5a5.5 5.5 0 0 0 0-11H8L3 10z"/><path d="M8 5v5h21M12 10V5M17 10V5"/><path d="M5 20h24M1 12h3M0 15h3"/></svg>',
+};
+
+/* Two-tone illustrated icons for the home tiles (original artwork, drawn in SVG). */
+const art = {
+  liveTrain: '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="var(--art1)" stroke-width="2"><rect x="11" y="10" width="22" height="25" rx="6"/><rect x="15" y="14" width="14" height="8" rx="2"/><path d="M11 26h22M16 35l-4 6M28 35l4 6M9 41h26"/></g><g fill="var(--art1)"><circle cx="17" cy="30" r="1.6"/><circle cx="27" cy="30" r="1.6"/></g><g stroke="var(--art2)" stroke-width="2.2"><path d="M36 9.5a6 6 0 0 1 3.5 3.5"/><path d="M37.5 4a11 11 0 0 1 7.5 7.5"/></g></svg>',
+  board: '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="var(--art1)" stroke-width="2"><rect x="7" y="6" width="34" height="13" rx="2.5"/><path d="M12 19v24M36 19v24M5 43h38M17 34h14M19 34v5M29 34v5"/></g><rect x="21" y="9.5" width="16" height="6" rx="1.2" stroke="var(--art2)" stroke-width="1.8"/><path d="M11 12.5h6" stroke="var(--art2)" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  pnr: '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="var(--art1)" stroke-width="2"><path d="M6 15h36v6a3.5 3.5 0 0 0 0 7v6H6v-6a3.5 3.5 0 0 0 0-7z"/><path d="M33 16v17" stroke-dasharray="2 3"/></g><g stroke="var(--art2)" stroke-width="2"><path d="M12 21h14M12 26h10"/><path d="M13 9.5l20-4 1.6 7"/></g></svg>',
+  schedule: '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="var(--art1)" stroke-width="2"><rect x="5" y="9" width="28" height="27" rx="4"/><path d="M5 17h28M12 5v7M26 5v7"/></g><g fill="var(--art1)"><circle cx="12" cy="23" r="1.4"/><circle cx="19" cy="23" r="1.4"/><circle cx="26" cy="23" r="1.4"/><circle cx="12" cy="29" r="1.4"/><circle cx="19" cy="29" r="1.4"/></g><g stroke="var(--art2)" stroke-width="2.2"><circle cx="34" cy="34" r="9" fill="var(--tile-bg)"/><path d="M34 29.5V34l3 2"/></g></svg>',
+  coach: '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="var(--art1)" stroke-width="2"><rect x="4" y="12" width="40" height="22" rx="5"/><path d="M4 28h40M4 40h40"/><rect x="8" y="16" width="7" height="6" rx="1.2"/><rect x="18" y="16" width="7" height="6" rx="1.2"/><rect x="28" y="16" width="5" height="12" rx="1"/><rect x="36" y="16" width="5" height="6" rx="1.2"/></g><g stroke="var(--art2)" stroke-width="2"><circle cx="13" cy="37" r="2.6"/><circle cx="35" cy="37" r="2.6"/></g></svg>',
+  trip: '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 40c6 4 14-1 11-8s5-10 10-10" stroke="var(--art1)" stroke-width="2" stroke-dasharray="2.5 3.5"/><g stroke="var(--art1)" stroke-width="2"><path d="M13 40s-7.5-7.3-7.5-13a7.5 7.5 0 0 1 15 0c0 5.7-7.5 13-7.5 13z"/><circle cx="13" cy="27" r="2.6"/></g><g stroke="var(--art2)" stroke-width="2"><path d="M35 22s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="35" cy="11" r="2.2"/></g></svg>',
 };
 
 /* ───────────────────────── persistence: history & recent stations ───────────────────────── */
@@ -171,71 +184,121 @@ function route() {
   const nav = { home: 'home', search: 'search', between: 'search', trip: 'search', live: 'live', train: 'live', running: 'live', station: 'station', stations: 'station', more: 'more', pnr: 'more', coach: 'live' }[r.page] || 'home';
   $$('.bottom-nav a').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('#back-btn').hidden = r.page === 'home';
+  $('#menu-btn').hidden = r.page !== 'home';
   (pages[r.page] || pages.home)(r);
   window.scrollTo({ top: 0 });
 }
 
 /* ───────────────────────── HOME ───────────────────────── */
 pages.home = () => {
-  const date = store.get('rt-date') && store.get('rt-date') >= todayIST() ? store.get('rt-date') : todayIST();
-  const feats = [
-    ['#live', icon.live, 'fLive', 'fLiveD'], ['#station', icon.station, 'fStation', 'fStationD'],
-    ['#stations', icon.search, 'fStationSearch', 'fStationSearchD'], ['#pnr', icon.pnr, 'fPnr', 'fPnrD'],
-    ['#coach', icon.coach, 'fCoach', 'fCoachD'], ['#running', icon.route, 'fRunning', 'fRunningD'],
-    ['#trip', icon.plan, 'fTrip', 'fTripD'],
+  let date = store.get('rt-date') && store.get('rt-date') >= todayIST() ? store.get('rt-date') : todayIST();
+  const tiles = [
+    ['#live', art.liveTrain, 'fLiveStatus'], ['#station', art.board, 'fBoard'], ['#pnr', art.pnr, 'fPnr'],
+    ['#live?tab=route', art.schedule, 'fSchedule'], ['#coach', art.coach, 'fCoach'], ['#trip', art.trip, 'fTrip'],
   ];
   view.innerHTML = `
   <div class="home-grid">
     <div>
-      <form id="find-form" novalidate>
-        <div class="journey">
-          <div class="jrow"><span class="jdot jfrom" aria-hidden="true"></span><div class="ac grow"><label class="jlbl" for="from">${esc(t('from'))}</label><input class="jinput" id="from" placeholder="${esc(t('stationPh'))}"></div></div>
-          <div class="jdiv"><span></span><button type="button" class="swap-btn" id="swap" aria-label="${esc(t('swap'))}" title="${esc(t('swap'))}">${icon.swap}</button></div>
-          <div class="jrow"><span class="jdot jto" aria-hidden="true"></span><div class="ac grow"><label class="jlbl" for="to">${esc(t('to'))}</label><input class="jinput" id="to" placeholder="${esc(t('stationPh'))}"></div></div>
-          <label class="jdate" for="date"><span>${esc(t('boardingDate'))}</span><input type="date" id="date" min="${todayIST()}" value="${date}"></label>
+      <form id="find-form" class="glass journey" novalidate>
+        <div class="jfields">
+          <div class="jfield ac"><span class="pin pin-from" aria-hidden="true">${icon.pin}</span><div class="grow"><label class="jlbl" for="from">${esc(t('from'))}</label><input class="jinput" id="from" placeholder="${esc(t('stationPh'))}"></div><span class="jtag" id="from-tag" hidden></span></div>
+          <div class="jfield ac"><span class="pin pin-to" aria-hidden="true">${icon.pin}</span><div class="grow"><label class="jlbl" for="to">${esc(t('to'))}</label><input class="jinput" id="to" placeholder="${esc(t('stationPh'))}"></div><span class="jtag" id="to-tag" hidden></span></div>
+          <span class="jline" aria-hidden="true"></span>
+          <button type="button" class="swap-btn" id="swap" aria-label="${esc(t('swap'))}" title="${esc(t('swap'))}">${icon.swap}</button>
+        </div>
+        <div class="jdate">
+          <span class="jcal" aria-hidden="true">${icon.calendar}</span>
+          <div class="grow"><span class="jlbl">${esc(t('boardingDate'))}</span><b id="date-text"></b></div>
+          <div class="dchips" role="group" aria-label="${esc(t('boardingDate'))}">
+            <button type="button" class="dchip" data-d="0">${esc(t('today'))}</button>
+            <button type="button" class="dchip" data-d="1">${esc(t('tomorrow'))}</button>
+            <label class="dchip dpick" id="dpick"><span id="dpick-text"></span><input type="date" id="date" min="${todayIST()}" value="${date}" aria-label="${esc(t('pickDate'))}"></label>
+          </div>
         </div>
         <p class="small error-box" id="find-err" hidden style="padding:8px 0 0"></p>
-        <button class="btn btn-green btn-block btn-lg">${esc(t('findTrains'))}</button>
+        <button class="btn btn-find btn-block">${icon.trainSide}<span>${esc(t('findTrains'))}</span></button>
       </form>
-      <form class="searchbar" id="train-form" novalidate>
-        <span class="sb-ico">${icon.search}</span>
-        <input id="train-q" placeholder="${esc(t('trainPh'))}" autocomplete="off" inputmode="search" aria-label="${esc(t('trainPh'))}">
-        <button class="btn btn-primary btn-sm">${esc(t('searchBtn'))}</button>
-      </form>
-      <p class="small error-box" id="train-err" hidden style="padding:0 0 8px"></p>
     </div>
     <div>
-      <h2 class="sec-title">${esc(t('otherFeatures'))}</h2>
-      <nav class="tools" aria-label="${esc(t('otherFeatures'))}">${feats.map(([h, ic, a]) => `<a class="tool" href="${h}"><span class="tool-ico">${ic}</span><span>${esc(t(a))}</span></a>`).join('')}</nav>
+      <nav class="tiles" aria-label="${esc(t('otherFeatures'))}">${tiles.map(([h, ic, k], i) => `<a class="tile${i === 0 ? ' tile-hot' : ''}" href="${h}"><span class="tile-art">${ic}</span><span>${esc(t(k))}</span></a>`).join('')}</nav>
+      <div class="row between sec-title"><h2 style="margin:0">${esc(t('tracked'))}</h2><span class="tiny muted" id="tracked-upd"></span></div>
+      <div id="tracked"></div>
       <div class="row between sec-title"><h2 style="margin:0">${esc(t('recent'))}</h2><button class="link-btn" id="clear-hist" type="button">${esc(t('clear'))}</button></div>
-      <div class="history" id="hist"></div>
+      <div class="rchips" id="hist"></div>
     </div>
   </div>`;
-  const from = stationPicker($('#from')), to = stationPicker($('#to'));
+  const tag = (input, el) => { const s = input._station; const txt = s?.city && s.city !== s.name ? s.city : ''; el.textContent = txt; el.hidden = !txt; };
+  const fromIn = $('#from'), toIn = $('#to'), fromTag = $('#from-tag'), toTag = $('#to-tag');
+  const sync = () => { tag(fromIn, fromTag); tag(toIn, toTag); };
+  const from = stationPicker(fromIn, { onPick: sync }), to = stationPicker(toIn, { onPick: sync });
+  [fromIn, toIn].forEach(i => i.addEventListener('input', () => setTimeout(sync)));
   const last = readJSON('rt-last-route', null);
   if (last) { from.set(last.from); to.set(last.to); }
-  $('#swap').onclick = () => { const a = from.get(), b = to.get(), av = $('#from').value, bv = $('#to').value; if (b) from.set(b); else $('#from').value = bv; if (a) to.set(a); else $('#to').value = av; };
+  sync();
+  $('#swap').onclick = () => { const a = from.get(), b = to.get(), av = fromIn.value, bv = toIn.value; if (b) from.set(b); else { from.set(null); fromIn.value = bv; } if (a) to.set(a); else { to.set(null); toIn.value = av; } sync(); };
+  const dateIn = $('#date');
+  const loc = () => (getLang() === 'hi' ? 'hi-IN' : 'en-GB');
+  const showDate = () => {
+    const t0 = todayIST(), off = date === t0 ? 0 : date === addDays(t0, 1) ? 1 : -1;
+    const d = new Date(date + 'T00:00:00Z');
+    const short = new Intl.DateTimeFormat(loc(), { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(d);
+    const wday = new Intl.DateTimeFormat(loc(), { weekday: 'short', timeZone: 'UTC' }).format(d);
+    $('#date-text').textContent = `${off === 0 ? t('today') : off === 1 ? t('tomorrow') : wday}, ${short}`;
+    $('#date-text').title = new Intl.DateTimeFormat(loc(), { dateStyle: 'full', timeZone: 'UTC' }).format(d);
+    $('#dpick-text').innerHTML = off === -1 ? esc(short) : `${icon.calendar}<span class="sr">${esc(t('pickDate'))}</span>`;
+    $$('.dchip').forEach(c => c.setAttribute('aria-pressed', c.dataset.d ? String(Number(c.dataset.d) === off) : String(off === -1)));
+    dateIn.value = date;
+  };
+  $$('.dchip[data-d]').forEach(c => c.onclick = () => { date = addDays(todayIST(), Number(c.dataset.d)); store.set('rt-date', date); showDate(); });
+  dateIn.onchange = () => { if (dateIn.value) { date = dateIn.value < todayIST() ? todayIST() : dateIn.value; store.set('rt-date', date); } showDate(); };
+  $('#dpick').onclick = e => { if (e.target !== dateIn) { e.preventDefault(); try { dateIn.showPicker(); } catch { dateIn.focus(); } } };
+  showDate();
   $('#find-form').onsubmit = async e => {
     e.preventDefault();
     const err = $('#find-err'); err.hidden = true;
     try {
-      const [a, b] = await Promise.all([resolveStation($('#from')), resolveStation($('#to'))]);
+      const [a, b] = await Promise.all([resolveStation(fromIn), resolveStation(toIn)]);
       if (!a || !b) throw new Error(t('pickFromList'));
       if (a.code === b.code) throw new Error(t('sameStations'));
-      const d = $('#date').value || todayIST();
-      store.set('rt-date', d); store.set('rt-last-route', JSON.stringify({ from: a, to: b }));
-      go('#between?' + qs({ from: a.code, to: b.code, date: d }));
+      store.set('rt-date', date); store.set('rt-last-route', JSON.stringify({ from: a, to: b }));
+      go('#between?' + qs({ from: a.code, to: b.code, date }));
     } catch (x) { err.textContent = x.message; err.hidden = false; }
   };
-  $('#train-form').onsubmit = e => {
-    e.preventDefault();
-    const q = $('#train-q').value.trim();
-    if (q.length < 2) { $('#train-err').textContent = t('enterTrain'); $('#train-err').hidden = false; return; }
-    go(/^\d{5}$/.test(q) ? `#train/${q}` : '#search?' + qs({ q }));
-  };
-  renderHistory($('#hist'));
-  $('#clear-hist').onclick = () => { clearHistory(); renderHistory($('#hist')); };
+  renderTracked();
+  renderRecentChips($('#hist'));
+  $('#clear-hist').onclick = () => { clearHistory(); renderRecentChips($('#hist')); };
 };
+
+/* Last live status the user opened. Saved on this device when it was fetched from the server; never invented. */
+const TRACKED_KEY = 'rt-tracked';
+function saveTracked(x) { store.set(TRACKED_KEY, JSON.stringify(x)); }
+function renderTracked() {
+  const el = $('#tracked'), x = readJSON(TRACKED_KEY, null);
+  if (!x?.number) {
+    el.innerHTML = `<a class="glass tracked tracked-empty" href="#live"><span class="tr-art">${art.liveTrain}</span><div class="grow"><b>${esc(t('trackNow'))}</b><div class="small muted">${esc(t('trackedEmpty'))}</div></div></a>`;
+    return;
+  }
+  const pct = Number.isFinite(x.percent) ? Math.max(0, Math.min(100, x.percent)) : null;
+  $('#tracked-upd').textContent = x.updatedAt ? `${t('lastUpdated')}: ${ago(x.updatedAt)}` : '';
+  el.innerHTML = `<a class="glass tracked" href="#train/${esc(x.number)}?${qs({ date: x.date || todayIST(), tab: 'live' })}">
+    <span class="tr-art">${art.liveTrain}</span>
+    <div class="grow">
+      <div class="tr-top"><b class="tr-name"><span class="tnum">${esc(x.number)}</span> ${esc(x.name || '')}</b>${delayPill(x.delay)}</div>
+      <div class="small muted tr-route">${esc(x.route || '')}</div>
+      ${pct === null ? '' : `<div class="tr-prog" role="img" aria-label="${esc(t('progress'))} ${pct}%"><span style="width:${pct}%"></span><i style="left:${pct}%"></i></div>`}
+      <div class="row between tiny"><span class="muted">${x.nextHalt ? esc(t('nextLabel', { s: x.nextHalt })) + (x.eta ? ` · <b class="est">${esc(fmtIso(x.eta) || '')}</b>` : '') : ''}</span><span class="muted">${pct === null ? '' : pct + '%'}</span></div>
+    </div></a>`;
+}
+function chipLabel(h) {
+  const p = new URLSearchParams(String(h.hash || '').split('?')[1] || '');
+  if (p.get('from') && p.get('to')) return `${p.get('from')} → ${p.get('to')}`;
+  return h.label;
+}
+function renderRecentChips(el) {
+  const list = readJSON(HISTORY_KEY, []).slice(0, 8);
+  el.innerHTML = list.length ? list.map(h => `<a class="rchip" href="${esc(h.hash)}" title="${esc(h.label)}">${esc(chipLabel(h))}</a>`).join('')
+    : `<p class="muted small" style="margin:0">${esc(t('noHistory'))}</p>`;
+}
 function renderHistory(el) {
   const list = readJSON(HISTORY_KEY, []);
   el.innerHTML = list.length ? list.map(h => `<a class="hist-item" href="${esc(h.hash)}"><span class="tag">${esc(h.type)}</span><span class="grow">${esc(h.label)}</span><span class="tiny muted">${new Date(h.time).toLocaleDateString()}</span></a>`).join('')
@@ -294,8 +357,9 @@ pages.between = async ({ params }) => {
 };
 
 /* ───────────────────────── LIVE (entry) ───────────────────────── */
-pages.live = () => {
-  view.innerHTML = `<h1>${esc(t('fLive'))}</h1>
+pages.live = ({ params } = {}) => {
+  const ltab = params?.get('tab') === 'route' ? 'route' : 'live';
+  view.innerHTML = `<h1>${esc(t(ltab === 'route' ? 'fSchedule' : 'fLive'))}</h1>
   <form class="card form-grid" id="lf">
     <div><label class="lbl" for="lq">${esc(t('trainPh'))}</label><input class="input" id="lq" placeholder="${esc(t('trainPh'))}" autocomplete="off"></div>
     <div><label class="lbl" for="ld">${esc(t('journeyDate'))}</label><input class="input" type="date" id="ld" value="${todayIST()}" max="${addDays(todayIST(), 1)}"><p class="tiny muted">${esc(t('journeyDateHint'))}</p></div>
@@ -319,7 +383,7 @@ pages.live = () => {
   $('#lf').onsubmit = e => {
     e.preventDefault();
     const q = lq.value.trim(), d = $('#ld').value || todayIST();
-    if (/^\d{5}$/.test(q)) go(`#train/${q}?` + qs({ date: d, tab: 'live' }));
+    if (/^\d{5}$/.test(q)) go(`#train/${q}?` + qs({ date: d, tab: ltab }));
     else if (q.length >= 2) go('#search?' + qs({ q }));
     else $('#lr').innerHTML = `<p class="error-box small">${esc(t('enterTrain'))}</p>`;
   };
@@ -400,6 +464,8 @@ pages.train = async ({ parts, params }) => {
     const locText = loc.near ? (loc.near.proximity === 'at' ? `${t('atStation')}: ${loc.near.stationName}` : `${loc.near.stationName}${loc.near.distanceKm ? ' · ' + km(loc.near.distanceKm) : ''}`)
       : s.locationStatus === 'departed' && loc.lastReportedStation ? t('departedFrom', { a: loc.lastReportedStation, d: Number.isFinite(s.distanceFromLastStationKm) ? Math.round(s.distanceFromLastStationKm * 10) / 10 : '?', b: nm(loc.next) || '—' })
       : loc.lastReportedStation || t('notAvailable');
+    saveTracked({ number, name: d.train?.name || state.sched?.train?.name || '', route: d.train?.routeName || (state.sched ? `${state.sched.train.from || ''} → ${state.sched.train.to || ''}` : ''),
+      percent: Number.isFinite(prog.percent) ? prog.percent : null, delay: d.train?.delayMinutes, nextHalt: s.nextHalt?.name || null, eta: nhArr || null, updatedAt: r.updatedAt || null, date });
     panel.innerHTML = `
       <div class="updated">${updatedLine(r.updatedAt, { stale: !s.fresh })}${pill('blue', d.train.status === 'running' ? t('running') : d.train.status || t('running'))}${delayPill(d.train.delayMinutes)}</div>
       <section class="card loc-card">
@@ -849,7 +915,7 @@ pages.more = () => {
 
 /* ───────────────────────── boot ───────────────────────── */
 function applyTheme() { document.documentElement.dataset.theme = store.get('rt-theme', 'dark') === 'light' ? 'light' : 'dark'; }
-function applyStatic() { $$('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); }); document.documentElement.lang = getLang(); }
+function applyStatic() { $$('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); }); $$('[data-t-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.tLabel))); document.documentElement.lang = getLang(); }
 const banner = $('#banner');
 api.onStatus(state => {
   if (state === 'waking') { banner.className = 'banner'; banner.textContent = '⏳ ' + t('waking'); banner.hidden = false; }

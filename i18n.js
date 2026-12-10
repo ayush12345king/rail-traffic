@@ -1,5 +1,7 @@
 // English / Hindi interface strings. Train and station names stay as supplied by the provider.
 const en = {
+  tomorrow: 'Tomorrow', pickDate: 'Pick date', fLiveStatus: 'Live Train Status', fBoard: 'Live Station Board', fSchedule: 'Train Schedule',
+  tracked: 'Live Tracked Trains', trackedEmpty: 'Check any train\'s live status and it will show up here.', trackNow: 'Track a train', menu: 'Menu', nextLabel: 'Next: {s}',
   appTitle: 'Rail Traffic', tagline: 'Indian Rail Live',
   home: 'Home', search: 'Search', live: 'Live', station: 'Station', more: 'More',
   from: 'From Station', to: 'To Station', swap: 'Swap stations', stationPh: 'Station name, code or city',
@@ -68,6 +70,8 @@ const en = {
 };
 
 const hi = {
+  tomorrow: 'कल', pickDate: 'तारीख चुनें', fLiveStatus: 'लाइव ट्रेन स्थिति', fBoard: 'लाइव स्टेशन बोर्ड', fSchedule: 'ट्रेन समय-सारणी',
+  tracked: 'ट्रैक की गई ट्रेनें', trackedEmpty: 'किसी भी ट्रेन की लाइव स्थिति देखें, वह यहाँ दिखेगी।', trackNow: 'ट्रेन ट्रैक करें', menu: 'मेनू', nextLabel: 'अगला: {s}',
   appTitle: 'Rail Traffic', tagline: 'भारतीय रेल लाइव',
   home: 'होम', search: 'खोज', live: 'लाइव', station: 'स्टेशन', more: 'और',
   from: 'कहाँ से', to: 'कहाँ तक', swap: 'स्टेशन बदलें', stationPh: 'स्टेशन नाम, कोड या शहर',
