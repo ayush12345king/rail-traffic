@@ -3,5 +3,8 @@
 // (e.g. https://rail-traffic.onrender.com/), the same origin is used automatically.
 window.RAIL_CONFIG = {
   apiBase: 'https://rail-traffic.onrender.com',
-  version: '10.2.0',
+  // Links used by More → Rate Us / Feedback. Change them if you publish the app elsewhere.
+  rateUrl: 'https://github.com/ayush12345king/rail-traffic',
+  feedbackUrl: 'https://github.com/ayush12345king/rail-traffic/issues/new',
+  version: '11.0.0',
 };

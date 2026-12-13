@@ -1,5 +1,16 @@
 # Changelog
 
+## 11.0.0 — 2026-12-13
+Every screen rebuilt to match the owner's 8-screen mockup (Home, Trains Between Stations, Train Details, Live Train Tracking, Station Search, PNR Status, Trip Planner, More). Same RailRadar data, no new API calls.
+- New header (back arrow, centred title) and bottom nav (Home, Search, Live, Station, More). Language moved to Settings.
+- Home: hero image, From/To card with round swap, train number field, boarding date, Find Trains, 4 + 3 tiles.
+- Trains Between: route bar, date bar with Change Date, train cards with thumbnail, times, duration and running days.
+- Train Details: hero image, status pill, duration / distance / days, Route & Schedule timeline, Live Running Status button. Map, Coach and Trains Behind kept as links.
+- Live Tracking: train card, current location with last-updated time, 3-station track, Next Station and ETA, View Complete Route. Estimated or stale positions are still labelled.
+- Station Search as a live list; PNR result card; Trip Planner; More tiles (About Indian Railways, Helpline 139, Settings, Share, Rate Us, Feedback).
+- Images are cut from the owner's mockup. Manrope and JetBrains Mono fonts removed (system font, Noto Devanagari for Hindi).
+- Service worker cache rail-traffic-v110.
+
 ## 10.2.0 — 2026-12-10
 Home screen rebuilt to match the owner's mockup; same data, no new API calls.
 - Navy glass look: translucent cards over a navy-to-indigo backdrop, glowing active tile, glass header and bottom nav with a lit active tab.
