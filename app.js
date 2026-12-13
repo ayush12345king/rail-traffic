@@ -263,7 +263,7 @@ pages.home = () => {
     <h1>Rail Traffic</h1>
     <div class="sub">Indian Rail Live</div>
     <button class="bell" id="bell" type="button" aria-label="${esc(t('notifications'))}">${g.bell}</button>
-    <img class="hero-img" src="assets/images/ui/hero-home.jpg" alt="" width="1152" height="366">
+    <img class="hero-img" src="assets/images/ui/hero-home.jpg" alt="" width="1400" height="480">
   </section>
   <div class="home-body">
     <form id="find-form" novalidate>
@@ -480,7 +480,7 @@ pages.train = async ({ parts, params }) => {
       return `<li class="${s.code === curCode ? 'cur' : ''}"><span class="rdot"></span><div><div class="rn">${esc(s.name)} (${esc(s.code)})</div>${meta ? `<div class="rm">${meta}</div>` : ''}</div></li>`;
     };
     panel.innerHTML = `
-      <div class="thero"><img class="hero-img" src="assets/images/ui/hero-train.jpg" alt="" width="1029" height="354"></div>
+      <div class="thero"><img class="hero-img" src="assets/images/ui/hero-train.jpg" alt="" width="1200" height="480"></div>
       <section class="tsum"><h2>${esc(number)} - ${esc(tr.name || '')}</h2><div class="codes">${esc(first?.code || '')} → ${esc(last?.code || '')}</div>${status}</section>
       <div class="tstats">
         <div><b>${g.clock}${esc(dur(tr.durationMinutes))}</b><small>${esc(t('duration'))}</small></div>
@@ -539,7 +539,7 @@ pages.train = async ({ parts, params }) => {
       panel.innerHTML = html;
       autoRefresh(async () => { try { state.live = null; await renderLive(panel, true); } catch { /* keep last data */ } });
     }
-    panel.insertAdjacentHTML('beforeend', `<div class="lfoot"><img class="hero-img" src="assets/images/ui/hero-live.jpg" alt="" width="1068" height="393"></div>`);
+    panel.insertAdjacentHTML('beforeend', `<div class="lfoot"><img class="hero-img" src="assets/images/ui/hero-live.jpg" alt="" width="1200" height="480"></div>`);
     $('#view-route').onclick = () => setTab('route');
     $('#jd').onchange = () => { date = $('#jd').value || todayIST(); state.live = null; const p = new URLSearchParams({ ...Object.fromEntries(params), tab: 'live', date }); history.replaceState(null, '', `#train/${number}?${p}`); renderTab('live'); };
     wireLinks(panel);
@@ -909,7 +909,7 @@ pages.trip = ({ params }) => {
       <button class="cta">${g.sparkle}<span>${esc(t('planMyTrip'))}</span></button>
     </form>
     <div id="tr"></div>
-    <div class="tripfoot"><img class="hero-img" src="assets/images/ui/hero-trip.jpg" alt="" width="1023" height="189"></div>`;
+    <div class="tripfoot"><img class="hero-img" src="assets/images/ui/hero-trip.jpg" alt="" width="1200" height="320"></div>`;
   const a = stationPicker($('#tfrom')), b = stationPicker($('#tto'));
   const last = readJSON('rt-last-route', null);
   if (params.get('from')) a.set(knownStation(params.get('from'))); else if (last?.from) a.set(last.from);

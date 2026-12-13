@@ -1,5 +1,8 @@
 # Changelog
 
+## 11.0.1 — 2026-12-13
+- Train pictures replaced with the owner's four high-resolution photos (home banner, Train Details banner, Live Tracking footer, Trip Planner banner, train-list thumbnails). Service worker cache rail-traffic-v111.
+
 ## 11.0.0 — 2026-12-13
 Every screen rebuilt to match the owner's 8-screen mockup (Home, Trains Between Stations, Train Details, Live Train Tracking, Station Search, PNR Status, Trip Planner, More). Same RailRadar data, no new API calls.
 - New header (back arrow, centred title) and bottom nav (Home, Search, Live, Station, More). Language moved to Settings.
