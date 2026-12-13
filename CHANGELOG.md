@@ -1,5 +1,8 @@
 # Changelog
 
+## 11.0.2 — 2026-12-13
+- Fix: phones kept showing the old train pictures. Image files renamed (*-v2.jpg) so no cached copy can be reused, and the service worker now revalidates every file with the server (cache: no-cache / reload) instead of trusting the browser cache. Cache rail-traffic-v112.
+
 ## 11.0.1 — 2026-12-13
 - Train pictures replaced with the owner's four high-resolution photos (home banner, Train Details banner, Live Tracking footer, Trip Planner banner, train-list thumbnails). Service worker cache rail-traffic-v111.
 

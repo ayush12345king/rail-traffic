@@ -6,5 +6,5 @@ window.RAIL_CONFIG = {
   // Links used by More → Rate Us / Feedback. Change them if you publish the app elsewhere.
   rateUrl: 'https://github.com/ayush12345king/rail-traffic',
   feedbackUrl: 'https://github.com/ayush12345king/rail-traffic/issues/new',
-  version: '11.0.1',
+  version: '11.0.2',
 };
