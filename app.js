@@ -177,85 +177,136 @@ function parseHash() {
 const go = hash => { if (location.hash === hash) route(); else location.hash = hash; };
 const qs = obj => new URLSearchParams(Object.entries(obj).filter(([, v]) => v !== null && v !== undefined && v !== '')).toString();
 
+/* Filled glyph icons in the style of the owner's mockup. */
+const G = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
+const S = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const g = {
+  train: G('M12 2c-4 0-7 .6-7 4v9.5A2.5 2.5 0 0 0 7.5 18L6 19.5v.5h2.2l2-2h3.6l2 2H18v-.5L16.5 18a2.5 2.5 0 0 0 2.5-2.5V6c0-3.4-3-4-7-4zM7.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm9 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM18 10H6V6h12z'),
+  station: G('M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z'),
+  search: G('M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'),
+  ticket: G('M22 10V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4c1.1 0 2 .9 2 2s-.9 2-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2zM6 8h12v2H6zm0 4h8v2H6z'),
+  seat: G('M7.59 5.41c-.78-.78-.78-2.05 0-2.83.78-.78 2.05-.78 2.83 0 .78.78.78 2.05 0 2.83-.79.79-2.05.79-2.83 0zM6 16V7H4v9c0 2.76 2.24 5 5 5h6v-2H9c-1.66 0-3-1.34-3-3zm14 4.07L14.93 15H11.5v-3.68c1.4 1.15 3.6 2.16 5.5 2.16v-2.16c-1.66.02-3.61-.87-4.67-2.04l-1.4-1.55c-.19-.21-.43-.38-.69-.5-.29-.14-.62-.23-.96-.23h-.03C8.01 7 7 8.01 7 9.25V15c0 1.66 1.34 3 3 3h5.07l3.5 3.5L20 20.07z'),
+  arrows: G('M6.99 11 3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z'),
+  pin: G('M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z'),
+  cal: G('M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zM7 12h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm-8 4h2v2H7zm4 0h2v2h-2z'),
+  bell: G('M12 22c1.1 0 2-.9 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z'),
+  swap: G('M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 0 0 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z'),
+  clock: G('M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z'),
+  walk: G('M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7'),
+  live: G('M7.76 16.24C6.67 15.16 6 13.66 6 12s.67-3.16 1.76-4.24l1.42 1.42C8.45 9.9 8 10.9 8 12c0 1.1.45 2.1 1.17 2.83l-1.41 1.41zm8.48 0C17.33 15.16 18 13.66 18 12s-.67-3.16-1.76-4.24l-1.42 1.42C15.55 9.9 16 10.9 16 12c0 1.1-.45 2.1-1.17 2.83l1.41 1.41zM12 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm8 2c0 2.21-.9 4.21-2.35 5.65l1.42 1.42C20.88 17.26 22 14.76 22 12s-1.12-5.26-2.93-7.07l-1.42 1.42A7.94 7.94 0 0 1 20 12zM6.35 6.35 4.93 4.93C3.12 6.74 2 9.24 2 12s1.12 5.26 2.93 7.07l1.42-1.42C4.9 16.21 4 14.21 4 12s.9-4.21 2.35-5.65z'),
+  sparkle: G('M11 2l1.9 5.6 5.6 1.9-5.6 1.9L11 17l-1.9-5.6L3.5 9.5l5.6-1.9zM19 13l.9 2.6 2.6.9-2.6.9L19 20l-.9-2.6-2.6-.9 2.6-.9zM5.5 16l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z'),
+  phone: G('M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z'),
+  gear: G('M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.3 7.3 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.4l-.4 2.7a7.3 7.3 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.7 1.7 1l.4 2.6c0 .3.2.5.5.5h4c.3 0 .5-.2.5-.4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z'),
+  share: G('M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 0 0 21 5a3 3 0 0 0-6 0c0 .24.04.47.09.7L8.04 9.81A2.99 2.99 0 0 0 3 12a3 3 0 0 0 5.04 2.19l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z'),
+  star: G('M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z'),
+  chat: G('M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1L4.5 21l4.3-2.4c1 .3 2.1.4 3.2.4 5.5 0 10-3.6 10-8s-4.5-8-10-8zM7.5 12.3a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z'),
+  check: G('M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'),
+  x: S('M6 6l12 12M18 6 6 18'),
+  arrowR: S('M4 12h15M13 6l6 6-6 6'),
+  chev: S('M9 5l7 7-7 7'),
+};
+const thumb = i => `assets/images/ui/thumb-${(i % 4) + 1}.jpg`;
+const LOCALE = () => (getLang() === 'hi' ? 'hi-IN' : 'en-GB');
+const fmtDay = (iso, opts) => new Intl.DateTimeFormat(LOCALE(), { timeZone: 'UTC', ...opts }).format(new Date(iso + 'T00:00:00Z'));
+const longDate = iso => fmtDay(iso, { day: 'numeric', month: 'short', year: 'numeric' });
+const wdayDate = iso => fmtDay(iso, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+const fmt12 = iso => { const d = Date.parse(iso || ''); return Number.isFinite(d) ? new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).format(d) : null; };
+function daysRow(days) {
+  const set = new Set((days || []).map(d => String(d).slice(0, 3).toLowerCase()));
+  const names = t('days');
+  return `<span class="days" aria-label="${esc(DAY_ORDER.filter(d => set.has(d)).map(d => names[d]).join(', '))}">${DAY_ORDER.map(d => `<span class="${set.has(d) || set.size === 0 ? '' : ''}${set.has(d) ? 'on' : ''}" aria-hidden="true">${esc(String(names[d]).slice(0, 1))}</span>`).join('')}</span>`;
+}
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 2200); }
+/** Header for sub-screens: centred title, optional action, transparent over a hero picture. */
+function setHeader(titleKey, { hero = false, action = null } = {}) {
+  $('#page-title').textContent = t(titleKey);
+  document.title = `${t(titleKey)} – Rail Traffic`;
+  $('#appbar').classList.toggle('on-hero', hero);
+  document.body.classList.toggle('hero-page', hero);
+  const a = $('#hdr-action');
+  a.hidden = !action;
+}
+
 const pages = {};
+const TITLES = { search: 'trainSearch', between: 'trainsBetween', live: 'fLive', station: 'fStation', stations: 'stationSearchTitle', running: 'fRunning', trip: 'tripTitle', pnr: 'pnrTitle', more: 'more', coach: 'fCoach', settings: 'settings', about: 'aboutIR', helpline: 'helpline' };
 function route() {
   leave();
   const r = parseHash();
-  const nav = { home: 'home', search: 'search', between: 'search', trip: 'search', live: 'live', train: 'live', running: 'live', station: 'station', stations: 'station', more: 'more', pnr: 'more', coach: 'live' }[r.page] || 'home';
+  const nav = { home: 'home', search: 'search', between: 'search', trip: 'search', live: 'live', train: 'live', running: 'live', station: 'station', stations: 'station', more: 'more', pnr: 'more', coach: 'live', settings: 'more', about: 'more', helpline: 'more' }[r.page] || 'home';
   $$('.bottom-nav a').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  $('#back-btn').hidden = r.page === 'home';
-  $('#menu-btn').hidden = r.page !== 'home';
-  (pages[r.page] || pages.home)(r);
+  const page = pages[r.page] ? r.page : 'home';
+  document.body.classList.toggle('home', page === 'home');
+  setHeader(TITLES[page] || 'appName', { action: page === 'more' ? 'settings' : null });
+  $('#back-btn').hidden = page === 'more';
+  pages[page](r);
   window.scrollTo({ top: 0 });
 }
 
 /* ───────────────────────── HOME ───────────────────────── */
 pages.home = () => {
+  document.title = 'Rail Traffic – Indian Rail Live';
   let date = store.get('rt-date') && store.get('rt-date') >= todayIST() ? store.get('rt-date') : todayIST();
   const tiles = [
-    ['#live', art.liveTrain, 'fLiveStatus'], ['#station', art.board, 'fBoard'], ['#pnr', art.pnr, 'fPnr'],
-    ['#live?tab=route', art.schedule, 'fSchedule'], ['#coach', art.coach, 'fCoach'], ['#trip', art.trip, 'fTrip'],
+    ['#live', g.train, 'fLive'], ['#station', g.station, 'fStation'], ['#stations', g.search, 'fStationSearch'], ['#pnr', g.ticket, 'fPnr'],
+    ['#coach', g.seat, 'fCoachPos', 1], ['#running', g.arrows, 'fRunning', 1], ['#trip', g.pin, 'fTrip', 1],
   ];
+  const half = (id, lbl, withPin) => `
+    <div class="st-half" id="${id}-half">
+      <div class="st-lbl">${withPin ? g.pin : ''}<span>${esc(t(lbl))}</span></div>
+      <div class="st-val" id="${id}-val"></div>
+      <div class="st-state" id="${id}-state"></div>
+      <div class="ac"><input class="jinput" id="${id}" aria-label="${esc(t(lbl))}" placeholder="${esc(t('stationPh'))}"></div>
+    </div>`;
   view.innerHTML = `
-  <div class="home-grid">
-    <div>
-      <form id="find-form" class="glass journey" novalidate>
-        <div class="jfields">
-          <div class="jfield ac"><span class="pin pin-from" aria-hidden="true">${icon.pin}</span><div class="grow"><label class="jlbl" for="from">${esc(t('from'))}</label><input class="jinput" id="from" placeholder="${esc(t('stationPh'))}"></div><span class="jtag" id="from-tag" hidden></span></div>
-          <div class="jfield ac"><span class="pin pin-to" aria-hidden="true">${icon.pin}</span><div class="grow"><label class="jlbl" for="to">${esc(t('to'))}</label><input class="jinput" id="to" placeholder="${esc(t('stationPh'))}"></div><span class="jtag" id="to-tag" hidden></span></div>
-          <span class="jline" aria-hidden="true"></span>
-          <button type="button" class="swap-btn" id="swap" aria-label="${esc(t('swap'))}" title="${esc(t('swap'))}">${icon.swap}</button>
-        </div>
-        <div class="jdate">
-          <span class="jcal" aria-hidden="true">${icon.calendar}</span>
-          <div class="grow"><span class="jlbl">${esc(t('boardingDate'))}</span><b id="date-text"></b></div>
-          <div class="dchips" role="group" aria-label="${esc(t('boardingDate'))}">
-            <button type="button" class="dchip" data-d="0">${esc(t('today'))}</button>
-            <button type="button" class="dchip" data-d="1">${esc(t('tomorrow'))}</button>
-            <label class="dchip dpick" id="dpick"><span id="dpick-text"></span><input type="date" id="date" min="${todayIST()}" value="${date}" aria-label="${esc(t('pickDate'))}"></label>
-          </div>
-        </div>
-        <p class="small error-box" id="find-err" hidden style="padding:8px 0 0"></p>
-        <button class="btn btn-find btn-block">${icon.trainSide}<span>${esc(t('findTrains'))}</span></button>
-      </form>
-    </div>
-    <div>
-      <nav class="tiles" aria-label="${esc(t('otherFeatures'))}">${tiles.map(([h, ic, k], i) => `<a class="tile${i === 0 ? ' tile-hot' : ''}" href="${h}"><span class="tile-art">${ic}</span><span>${esc(t(k))}</span></a>`).join('')}</nav>
-      <div class="row between sec-title"><h2 style="margin:0">${esc(t('tracked'))}</h2><span class="tiny muted" id="tracked-upd"></span></div>
-      <div id="tracked"></div>
-      <div class="row between sec-title"><h2 style="margin:0">${esc(t('recent'))}</h2><button class="link-btn" id="clear-hist" type="button">${esc(t('clear'))}</button></div>
-      <div class="rchips" id="hist"></div>
-    </div>
+  <section class="home-hero">
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c-4 0-7 .6-7 4v9.5A2.5 2.5 0 0 0 7.5 18L6 19.5v.5h2.2l2-2h3.6l2 2H18v-.5L16.5 18a2.5 2.5 0 0 0 2.5-2.5V6c0-3.4-3-4-7-4zM7.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm9 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM18 10H6V6h12z"/></svg>
+    <h1>Rail Traffic</h1>
+    <div class="sub">Indian Rail Live</div>
+    <button class="bell" id="bell" type="button" aria-label="${esc(t('notifications'))}">${g.bell}</button>
+    <img class="hero-img" src="assets/images/ui/hero-home.jpg" alt="" width="1152" height="366">
+  </section>
+  <div class="home-body">
+    <form id="find-form" novalidate>
+      <div class="stcard">${half('from', 'from', true)}<button type="button" class="swap-round" id="swap" aria-label="${esc(t('swap'))}">${g.swap}</button>${half('to', 'to', false)}</div>
+      <label class="field-row" for="train-q">${g.train}<span class="grow"><span class="fr-lbl">${esc(t('trainNumName'))}</span><input class="fr-in" id="train-q" placeholder="${esc(t('enterTrainPh'))}" autocomplete="off" inputmode="search"></span></label>
+      <div class="field-row">${g.cal}<span class="grow"><span class="fr-lbl">${esc(t('boardingDate'))}</span><b class="fr-val" id="date-text"></b></span><span class="fr-end">${g.cal}</span><input type="date" class="overlay" id="date" min="${todayIST()}" value="${date}" aria-label="${esc(t('boardingDate'))}"></div>
+      <p class="small error-box" id="find-err" hidden style="padding:0 0 8px"></p>
+      <button class="btn-find">${g.search}<span>${esc(t('findTrains'))}</span></button>
+    </form>
+    <nav class="ftiles" aria-label="${esc(t('otherFeatures'))}">${tiles.map(([h, ic, k, wide]) => `<a class="ftile${wide ? ' wide' : ''}" href="${h}">${ic}<span>${esc(t(k))}</span></a>`).join('')}</nav>
   </div>`;
-  const tag = (input, el) => { const s = input._station; const txt = s?.city && s.city !== s.name ? s.city : ''; el.textContent = txt; el.hidden = !txt; };
-  const fromIn = $('#from'), toIn = $('#to'), fromTag = $('#from-tag'), toTag = $('#to-tag');
-  const sync = () => { tag(fromIn, fromTag); tag(toIn, toTag); };
-  const from = stationPicker(fromIn, { onPick: sync }), to = stationPicker(toIn, { onPick: sync });
-  [fromIn, toIn].forEach(i => i.addEventListener('input', () => setTimeout(sync)));
-  const last = readJSON('rt-last-route', null);
-  if (last) { from.set(last.from); to.set(last.to); }
-  sync();
-  $('#swap').onclick = () => { const a = from.get(), b = to.get(), av = fromIn.value, bv = toIn.value; if (b) from.set(b); else { from.set(null); fromIn.value = bv; } if (a) to.set(a); else { to.set(null); toIn.value = av; } sync(); };
-  const dateIn = $('#date');
-  const loc = () => (getLang() === 'hi' ? 'hi-IN' : 'en-GB');
-  const showDate = () => {
-    const t0 = todayIST(), off = date === t0 ? 0 : date === addDays(t0, 1) ? 1 : -1;
-    const d = new Date(date + 'T00:00:00Z');
-    const short = new Intl.DateTimeFormat(loc(), { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(d);
-    const wday = new Intl.DateTimeFormat(loc(), { weekday: 'short', timeZone: 'UTC' }).format(d);
-    $('#date-text').textContent = `${off === 0 ? t('today') : off === 1 ? t('tomorrow') : wday}, ${short}`;
-    $('#date-text').title = new Intl.DateTimeFormat(loc(), { dateStyle: 'full', timeZone: 'UTC' }).format(d);
-    $('#dpick-text').innerHTML = off === -1 ? esc(short) : `${icon.calendar}<span class="sr">${esc(t('pickDate'))}</span>`;
-    $$('.dchip').forEach(c => c.setAttribute('aria-pressed', c.dataset.d ? String(Number(c.dataset.d) === off) : String(off === -1)));
-    dateIn.value = date;
+  const fromIn = $('#from'), toIn = $('#to');
+  const show = (input, id, withPin) => {
+    const s = input._station;
+    $(`#${id}-val`).innerHTML = s ? `${withPin ? g.pin : ''}<span>${esc(s.name || s.code)}</span>${s.code && s.code !== s.name ? ` <small>(${esc(s.code)})</small>` : ''}` : `<span class="ph">${esc(t('selectStation'))}</span>`;
+    $(`#${id}-state`).textContent = s?.city && s.city !== s.name ? s.city : '';
   };
-  $$('.dchip[data-d]').forEach(c => c.onclick = () => { date = addDays(todayIST(), Number(c.dataset.d)); store.set('rt-date', date); showDate(); });
+  const sync = () => { show(fromIn, 'from', true); show(toIn, 'to', false); };
+  const from = stationPicker(fromIn, { onPick: () => { sync(); fromIn.blur(); } }), to = stationPicker(toIn, { onPick: () => { sync(); toIn.blur(); } });
+  for (const [input, id] of [[fromIn, 'from'], [toIn, 'to']]) {
+    $(`#${id}-half`).addEventListener('click', e => { if (e.target !== input && !e.target.closest('.ac-list')) input.focus(); });
+    input.addEventListener('blur', () => setTimeout(() => { if (!input._station) input.value = ''; sync(); }, 160));
+  }
+  const last = readJSON('rt-last-route', null);
+  if (last) { if (last.from) from.set(last.from); if (last.to) to.set(last.to); }
+  sync();
+  $('#swap').onclick = () => { const a = from.get(), b = to.get(); from.set(b); to.set(a); sync(); };
+  const dateIn = $('#date');
+  const showDate = () => { $('#date-text').textContent = longDate(date); dateIn.value = date; };
   dateIn.onchange = () => { if (dateIn.value) { date = dateIn.value < todayIST() ? todayIST() : dateIn.value; store.set('rt-date', date); } showDate(); };
-  $('#dpick').onclick = e => { if (e.target !== dateIn) { e.preventDefault(); try { dateIn.showPicker(); } catch { dateIn.focus(); } } };
+  dateIn.closest('.field-row').addEventListener('click', e => { if (e.target !== dateIn) { try { dateIn.showPicker(); } catch { dateIn.focus(); } } });
   showDate();
+  $('#bell').onclick = () => toast(t('noNotifications'));
   $('#find-form').onsubmit = async e => {
     e.preventDefault();
     const err = $('#find-err'); err.hidden = true;
+    const q = $('#train-q').value.trim();
+    if (q) {
+      if (/^\d{5}$/.test(q)) go(`#train/${q}?` + qs({ date }));
+      else if (q.length >= 2) go('#search?' + qs({ q }));
+      else { err.textContent = t('enterTrain'); err.hidden = false; }
+      return;
+    }
     try {
       const [a, b] = await Promise.all([resolveStation(fromIn), resolveStation(toIn)]);
       if (!a || !b) throw new Error(t('pickFromList'));
@@ -264,41 +315,7 @@ pages.home = () => {
       go('#between?' + qs({ from: a.code, to: b.code, date }));
     } catch (x) { err.textContent = x.message; err.hidden = false; }
   };
-  renderTracked();
-  renderRecentChips($('#hist'));
-  $('#clear-hist').onclick = () => { clearHistory(); renderRecentChips($('#hist')); };
 };
-
-/* Last live status the user opened. Saved on this device when it was fetched from the server; never invented. */
-const TRACKED_KEY = 'rt-tracked';
-function saveTracked(x) { store.set(TRACKED_KEY, JSON.stringify(x)); }
-function renderTracked() {
-  const el = $('#tracked'), x = readJSON(TRACKED_KEY, null);
-  if (!x?.number) {
-    el.innerHTML = `<a class="glass tracked tracked-empty" href="#live"><span class="tr-art">${art.liveTrain}</span><div class="grow"><b>${esc(t('trackNow'))}</b><div class="small muted">${esc(t('trackedEmpty'))}</div></div></a>`;
-    return;
-  }
-  const pct = Number.isFinite(x.percent) ? Math.max(0, Math.min(100, x.percent)) : null;
-  $('#tracked-upd').textContent = x.updatedAt ? `${t('lastUpdated')}: ${ago(x.updatedAt)}` : '';
-  el.innerHTML = `<a class="glass tracked" href="#train/${esc(x.number)}?${qs({ date: x.date || todayIST(), tab: 'live' })}">
-    <span class="tr-art">${art.liveTrain}</span>
-    <div class="grow">
-      <div class="tr-top"><b class="tr-name"><span class="tnum">${esc(x.number)}</span> ${esc(x.name || '')}</b>${delayPill(x.delay)}</div>
-      <div class="small muted tr-route">${esc(x.route || '')}</div>
-      ${pct === null ? '' : `<div class="tr-prog" role="img" aria-label="${esc(t('progress'))} ${pct}%"><span style="width:${pct}%"></span><i style="left:${pct}%"></i></div>`}
-      <div class="row between tiny"><span class="muted">${x.nextHalt ? esc(t('nextLabel', { s: x.nextHalt })) + (x.eta ? ` · <b class="est">${esc(fmtIso(x.eta) || '')}</b>` : '') : ''}</span><span class="muted">${pct === null ? '' : pct + '%'}</span></div>
-    </div></a>`;
-}
-function chipLabel(h) {
-  const p = new URLSearchParams(String(h.hash || '').split('?')[1] || '');
-  if (p.get('from') && p.get('to')) return `${p.get('from')} → ${p.get('to')}`;
-  return h.label;
-}
-function renderRecentChips(el) {
-  const list = readJSON(HISTORY_KEY, []).slice(0, 8);
-  el.innerHTML = list.length ? list.map(h => `<a class="rchip" href="${esc(h.hash)}" title="${esc(h.label)}">${esc(chipLabel(h))}</a>`).join('')
-    : `<p class="muted small" style="margin:0">${esc(t('noHistory'))}</p>`;
-}
 function renderHistory(el) {
   const list = readJSON(HISTORY_KEY, []);
   el.innerHTML = list.length ? list.map(h => `<a class="hist-item" href="${esc(h.hash)}"><span class="tag">${esc(h.type)}</span><span class="grow">${esc(h.label)}</span><span class="tiny muted">${new Date(h.time).toLocaleDateString()}</span></a>`).join('')
@@ -308,7 +325,7 @@ function renderHistory(el) {
 /* ───────────────────────── TRAIN SEARCH ───────────────────────── */
 pages.search = async ({ params }) => {
   const q = params.get('q') || '';
-  view.innerHTML = `<h1>${esc(t('trainSearch'))}</h1>
+  view.innerHTML = `
   <form class="card" id="sf"><div class="row"><input class="input grow" id="sq" value="${esc(q)}" placeholder="${esc(t('trainPh'))}" aria-label="${esc(t('trainPh'))}" autocomplete="off"><button class="btn btn-primary" style="min-height:50px">${icon.search}<span>${esc(t('searchBtn'))}</span></button></div></form>
   <div id="sr"></div>`;
   $('#sf').onsubmit = e => { e.preventDefault(); const v = $('#sq').value.trim(); if (/^\d{5}$/.test(v)) go('#train/' + v); else if (v.length >= 2) go('#search?' + qs({ q: v })); };
@@ -328,38 +345,41 @@ pages.search = async ({ params }) => {
 };
 
 /* ───────────────────────── TRAINS BETWEEN (Find Trains) ───────────────────────── */
-function trainRow(tr, date) {
+function trainRow(tr, date, i = 0) {
   // Journey start date = boarding date − (boarding day − 1)
   const start = date && Number.isInteger(tr.boarding.day) && tr.boarding.day > 1 ? addDays(date, -(tr.boarding.day - 1)) : date;
-  return `<a class="item" href="#train/${esc(tr.number)}?${qs({ date: start, board: tr.boarding.code })}">
-    <div class="row between wrap"><span><span class="tnum">${esc(tr.number)}</span> <span class="tname">${esc(tr.name)}</span></span>${tr.type ? `<span class="chip">${esc(tr.type)}</span>` : ''}</div>
-    <div class="times">
-      <div><div class="t">${esc(tr.boarding.departure || '—')}</div><div class="small muted">${esc(tr.boarding.name)} (${esc(tr.boarding.code)})</div></div>
-      <div class="mid">${esc(dur(tr.durationMinutes))}<span class="line"></span>${tr.distanceKm ? esc(km(tr.distanceKm)) : ''}${Number.isFinite(tr.haltsBetween) ? ` · ${tr.haltsBetween} ${esc(t('halts'))}` : ''}</div>
-      <div class="right"><div class="t">${esc(tr.alighting.arrival || '—')}</div><div class="small muted">${esc(tr.alighting.name)} (${esc(tr.alighting.code)})</div></div>
-    </div>
-    <div class="chips">${daysChips(tr.runDays)}</div>
-  </a>`;
+  return `<a class="tcard" href="#train/${esc(tr.number)}?${qs({ date: start, board: tr.boarding.code })}">
+    <img src="${thumb(i)}" alt="" width="72" height="80" loading="lazy">
+    <div class="tc-body">
+      <div class="tc-name">${esc(tr.number)} - ${esc(tr.name)}</div>
+      <div class="tc-line">${esc(tr.boarding.code)} → ${esc(tr.alighting.code)}</div>
+      <div class="tc-line">${esc(tr.boarding.departure || '—')} → ${esc(tr.alighting.arrival || '—')}<span class="sep">|</span>${esc(dur(tr.durationMinutes))}</div>
+      ${daysRow(tr.runDays)}
+    </div>${g.chev}</a>`;
 }
 pages.between = async ({ params }) => {
   const from = params.get('from'), to = params.get('to'), date = params.get('date') || todayIST();
   const fs = knownStation(from), ts = knownStation(to);
-  view.innerHTML = `<h1>${esc(t('trainsBetween'))}</h1>
-  <div class="card hero"><div class="row between wrap"><div><b id="bfrom">${esc(stationLabel(fs))}</b> → <b id="bto">${esc(stationLabel(ts))}</b><div class="small muted">${esc(t('boardingDate'))}: ${esc(date)}</div></div>
-  <a class="btn btn-sm" href="#running?${qs({ from, to })}">${esc(t('findRunning'))}</a></div></div><div id="br">${skeleton(4)}</div>`;
+  view.innerHTML = `
+  <div class="routebar"><span id="bfrom">${esc(stationLabel(fs))}</span>${g.arrowR}<span id="bto">${esc(stationLabel(ts))}</span></div>
+  <div class="datebar">${g.cal}<span>${esc(wdayDate(date))}</span><label class="chg">${esc(t('changeDate'))}<input type="date" id="bdate" value="${esc(date)}" min="${todayIST()}" aria-label="${esc(t('changeDate'))}"></label></div>
+  <div id="br">${skeleton(4)}</div>`;
+  $('#bdate').onchange = () => { const d = $('#bdate').value; if (d) { store.set('rt-date', d); go('#between?' + qs({ from, to, date: d })); } };
   try {
     const r = await api.between(from, to, date);
     for (const [id, st] of [['#bfrom', r.data.from], ['#bto', r.data.to]]) if (st?.name) { rememberStation(st); $(id).textContent = stationLabel(st); }
     addHistory({ type: 'route', label: `${r.data.from?.name || from} → ${r.data.to?.name || to} · ${date}`, hash: location.hash });
     const rows = r.data.trains;
-    $('#br').innerHTML = rows.length ? `<p class="small muted">${esc(t('trainsFound', { n: rows.length }))}</p><div class="list">${rows.map(x => trainRow(x, date)).join('')}</div>` : `<div class="empty">${esc(t('notRunningOnDate'))}</div>`;
+    $('#br').innerHTML = (rows.length ? `<div class="list">${rows.map((x, i) => trainRow(x, date, i)).join('')}</div>` : `<div class="empty">${esc(t('notRunningOnDate'))}</div>`)
+      + `<div class="morelinks" style="margin-top:14px"><a href="#running?${qs({ from, to })}">${esc(t('findRunning'))}</a></div>`;
   } catch (e) { $('#br').innerHTML = errorBox(e, 'br-retry'); $('#br-retry').onclick = () => route(); }
 };
 
 /* ───────────────────────── LIVE (entry) ───────────────────────── */
 pages.live = ({ params } = {}) => {
   const ltab = params?.get('tab') === 'route' ? 'route' : 'live';
-  view.innerHTML = `<h1>${esc(t(ltab === 'route' ? 'fSchedule' : 'fLive'))}</h1>
+  setHeader(ltab === 'route' ? 'fSchedule' : 'fLive');
+  view.innerHTML = `
   <form class="card form-grid" id="lf">
     <div><label class="lbl" for="lq">${esc(t('trainPh'))}</label><input class="input" id="lq" placeholder="${esc(t('trainPh'))}" autocomplete="off"></div>
     <div><label class="lbl" for="ld">${esc(t('journeyDate'))}</label><input class="input" type="date" id="ld" value="${todayIST()}" max="${addDays(todayIST(), 1)}"><p class="tiny muted">${esc(t('journeyDateHint'))}</p></div>
@@ -394,48 +414,36 @@ pages.train = async ({ parts, params }) => {
   const number = parts[1];
   if (!/^\d{5}$/.test(number || '')) { go('#live'); return; }
   let date = params.get('date') || todayIST();
-  const tab = params.get('tab') || 'live';
+  const tab = params.get('tab') || 'details';
   const board = params.get('board');
-  view.innerHTML = `
-  <section class="card hero" id="hero"><p class="kicker">${esc(t('fLive'))}</p><h1 class="row wrap" style="gap:8px"><span class="tnum">${esc(number)}</span> <span id="tn"></span></h1><div class="small muted" id="troute"></div><div class="chips" id="tdays"></div>
-    <div class="row wrap" style="margin-top:12px;gap:8px">
-      <label class="lbl" for="jd" style="margin:0">${esc(t('journeyDate'))}</label>
-      <input class="input" type="date" id="jd" value="${esc(date)}" style="max-width:170px;min-height:40px;padding:6px 10px">
-      <button class="btn btn-sm" id="jd-today" type="button">${esc(t('today'))}</button>
-      <button class="btn btn-sm btn-primary" id="refresh" type="button">${icon.refresh}<span>${esc(t('refresh'))}</span></button>
-    </div>
-  </section>
-  <div class="tabs" role="tablist">${['live', 'route', 'map', 'coach', 'behind'].map(k => `<button role="tab" data-tab="${k}" aria-selected="${k === tab}">${esc(t('tab' + k[0].toUpperCase() + k.slice(1)))}</button>`).join('')}</div>
-  <div id="panel"></div>`;
+  view.innerHTML = `<div id="panel"></div>`;
   const state = { live: null, sched: null, geometry: null };
-  const setTab = k => { const p = new URLSearchParams({ ...Object.fromEntries(params), tab: k, date }); history.replaceState(null, '', `#train/${number}?${p}`); renderTab(k); };
-  $$('.tabs [data-tab]').forEach(b => b.onclick = () => { $$('.tabs [data-tab]').forEach(x => x.setAttribute('aria-selected', x === b)); setTab(b.dataset.tab); });
-  $('#jd').onchange = () => { date = $('#jd').value || todayIST(); state.live = null; renderTab(currentTab()); };
-  $('#jd-today').onclick = () => { $('#jd').value = todayIST(); $('#jd').onchange(); };
-  $('#refresh').onclick = () => { state.live = null; renderTab(currentTab()); };
-  const currentTab = () => $('.tabs [aria-selected=true]')?.dataset.tab || 'live';
+  let current = tab;
+  const TAB_TITLE = { details: 'trainDetails', live: 'liveTracking', route: 'routeSchedule', map: 'tabMap', coach: 'tabCoach', behind: 'tabBehind' };
+  const setTab = k => {
+    const p = new URLSearchParams({ ...Object.fromEntries(params), tab: k, date });
+    history.pushState(null, '', `#train/${number}?${p}`);
+    renderTab(k);
+  };
 
   async function loadSched() {
     if (state.sched) return state.sched;
     state.sched = (await api.schedule(number)).data;
     const tr = state.sched.train;
-    $('#tn').textContent = tr.name || '';
-    $('#troute').textContent = `${tr.from || '—'} → ${tr.to || '—'}${tr.distanceKm ? ' · ' + km(tr.distanceKm) : ''}${tr.durationMinutes ? ' · ' + dur(tr.durationMinutes) : ''}`;
-    $('#tdays').innerHTML = daysChips(tr.runDays);
     addHistory({ type: 'train', label: `${number} ${tr.name || ''}`, hash: `#train/${number}` });
     return state.sched;
   }
   async function loadLive(force = false) {
     if (state.live && !force) return state.live;
     state.live = await api.status(number, date);
-    const d = state.live.data;
-    if (!$('#tn').textContent && d.train?.name) { $('#tn').textContent = d.train.name; $('#troute').textContent = d.train.routeName || ''; $('#tdays').innerHTML = daysChips(d.train.runDays); }
     return state.live;
   }
-  loadSched().catch(() => {});
 
   async function renderTab(k) {
     leave();
+    current = k;
+    setHeader(TAB_TITLE[k] || 'trainDetails', { hero: k === 'details' });
+    window.scrollTo({ top: 0 });
     const panel = $('#panel');
     panel.innerHTML = skeleton(3);
     try {
@@ -444,55 +452,97 @@ pages.train = async ({ parts, params }) => {
       else if (k === 'map') await renderMap(panel);
       else if (k === 'coach') await renderCoach(panel);
       else if (k === 'behind') renderBehind(panel);
+      else await renderDetails(panel);
     } catch (e) { panel.innerHTML = errorBox(e, 'p-retry'); $('#p-retry')?.addEventListener('click', () => { state.live = null; renderTab(k); }); }
   }
+  const moreLinks = () => `<div class="morelinks">${['map', 'coach', 'behind'].map(k => `<a href="#" data-go="${k}">${esc(t('tab' + k[0].toUpperCase() + k.slice(1)))}</a>`).join('')}</div>`;
+  const wireLinks = root => $$('[data-go]', root).forEach(a => a.onclick = e => { e.preventDefault(); setTab(a.dataset.go); });
 
+  /* Train Details: picture, summary, duration/distance/days, halts, Live Running Status. */
+  async function renderDetails(panel) {
+    const sc = await loadSched();
+    const tr = sc.train;
+    const halts = sc.route.filter(s => s.isHalt !== false);
+    const first = halts[0] || sc.route[0], last = halts[halts.length - 1] || sc.route[sc.route.length - 1];
+    let live = null;
+    try { live = (await loadLive()).data; } catch { /* status stays unknown */ }
+    const delay = live?.train?.delayMinutes;
+    const status = live?.live
+      ? (Number.isFinite(delay) && delay > 5 ? `<span class="gpill red">${esc(t('runningLate', { m: delay }))}</span>` : `<span class="gpill">${esc(t('runningOnTime'))}</span>`)
+      : `<span class="gpill grey">${esc(t('notRunningNow'))}</span>`;
+    const curCode = live?.live ? (live.stations || []).find(s => s.isCurrent)?.code : null;
+    const set = new Set((tr.runDays || []).map(d => String(d).slice(0, 3).toLowerCase()));
+    const names = t('days');
+    const letters = DAY_ORDER.map(d => `<span style="${set.size && !set.has(d) ? 'opacity:.35' : ''}">${esc(String(names[d]).slice(0, 1))}</span>`).join('');
+    const rsRow = (s, i, n) => {
+      const parts = i === 0 ? [[t('dep'), s.departure], [t('platform'), s.platform]] : i === n - 1 ? [[t('arr'), s.arrival], [t('platform'), s.platform]] : [[t('arr'), s.arrival], [t('dep'), s.departure]];
+      const meta = parts.filter(([, v]) => v !== null && v !== undefined && v !== '').map(([k, v]) => `${esc(k)}: <b>${esc(v)}</b>`).join('&nbsp; | &nbsp;');
+      return `<li class="${s.code === curCode ? 'cur' : ''}"><span class="rdot"></span><div><div class="rn">${esc(s.name)} (${esc(s.code)})</div>${meta ? `<div class="rm">${meta}</div>` : ''}</div></li>`;
+    };
+    panel.innerHTML = `
+      <div class="thero"><img class="hero-img" src="assets/images/ui/hero-train.jpg" alt="" width="1029" height="354"></div>
+      <section class="tsum"><h2>${esc(number)} - ${esc(tr.name || '')}</h2><div class="codes">${esc(first?.code || '')} → ${esc(last?.code || '')}</div>${status}</section>
+      <div class="tstats">
+        <div><b>${g.clock}${esc(dur(tr.durationMinutes))}</b><small>${esc(t('duration'))}</small></div>
+        <div><b>${g.walk}${Number.isFinite(tr.distanceKm) ? Math.round(tr.distanceKm) + ' km' : '—'}</b><small>${esc(t('distance'))}</small></div>
+        <div><b class="daysw">${g.cal}${letters}</b><small>${esc(t('daysLbl'))}</small></div>
+      </div>
+      <section class="card rs"><h2>${esc(t('routeSchedule'))}</h2><ol>${halts.map((s, i) => rsRow(s, i, halts.length)).join('')}</ol></section>
+      <button class="cta" id="go-live" type="button">${g.live}<span>${esc(t('liveRunning'))}</span></button>
+      ${moreLinks()}`;
+    $('#go-live').onclick = () => setTab('live');
+    wireLinks(panel);
+  }
+
+  /* Live Train Tracking: train card, current location, 3-point line, next station + ETA. */
   async function renderLive(panel, force = false) {
     const r = await loadLive(force);
     const d = r.data;
+    const sc = await loadSched().catch(() => null);
+    const name = d.train?.name || sc?.train?.name || '';
+    const delay = d.train?.delayMinutes;
+    const s = d.summary || {}, loc = d.location || {};
+    const pillHtml = d.live ? `<span class="gpill">${esc(d.train.status && d.train.status !== 'running' ? d.train.status : t('running'))}</span>` : `<span class="gpill grey">${esc(t('notRunningNow'))}</span>`;
+    const dateBar = `<div class="datebar">${g.cal}<span>${esc(wdayDate(date))}</span><label class="chg">${esc(t('changeDate'))}<input type="date" id="jd" value="${esc(date)}" aria-label="${esc(t('changeDate'))}"></label></div>`;
+    let html = `<div class="ltrain">${g.train}<div class="grow"><b>${esc(number)}</b><span class="n">${esc(name)}</span></div>${pillHtml}</div>`;
     if (!d.live) {
-      panel.innerHTML = `<div class="card"><p>${pill('grey', t('notAvailable'))}</p><p class="notice">${esc(t('notLive'))}</p><p class="small muted">${esc(t('journeyDateHint'))}</p></div>${d.stations?.length ? `<div class="card">${timelineHTML(d.stations, null, null, true)}</div>` : ''}`;
-      return;
-    }
-    const s = d.summary || {}, loc = d.location || {}, prog = s.progress || {};
-    const nextHalt = s.nextHalt ? d.stations.find(x => x.code === s.nextHalt.code) : null;
-    const nhArr = nextHalt?.arrival?.actual || nextHalt?.arrival?.expected || nextHalt?.arrival?.scheduled;
-    const nhDep = nextHalt?.departure?.actual || nextHalt?.departure?.expected || nextHalt?.departure?.scheduled;
-    const nhArrKind = nextHalt?.arrival?.expected ? 'est' : '';
-    const kindText = { reported: t('mapReported'), estimated: t('mapEstimated'), 'at-station': t('mapAtStation'), 'last-station': t('mapLastStation'), unavailable: t('mapUnavailable') }[s.map?.kind || 'unavailable'];
-    const nm = x => typeof x === 'string' ? x : x?.name || null;
-    const locText = loc.near ? (loc.near.proximity === 'at' ? `${t('atStation')}: ${loc.near.stationName}` : `${loc.near.stationName}${loc.near.distanceKm ? ' · ' + km(loc.near.distanceKm) : ''}`)
-      : s.locationStatus === 'departed' && loc.lastReportedStation ? t('departedFrom', { a: loc.lastReportedStation, d: Number.isFinite(s.distanceFromLastStationKm) ? Math.round(s.distanceFromLastStationKm * 10) / 10 : '?', b: nm(loc.next) || '—' })
-      : loc.lastReportedStation || t('notAvailable');
-    saveTracked({ number, name: d.train?.name || state.sched?.train?.name || '', route: d.train?.routeName || (state.sched ? `${state.sched.train.from || ''} → ${state.sched.train.to || ''}` : ''),
-      percent: Number.isFinite(prog.percent) ? prog.percent : null, delay: d.train?.delayMinutes, nextHalt: s.nextHalt?.name || null, eta: nhArr || null, updatedAt: r.updatedAt || null, date });
-    panel.innerHTML = `
-      <div class="updated">${updatedLine(r.updatedAt, { stale: !s.fresh })}${pill('blue', d.train.status === 'running' ? t('running') : d.train.status || t('running'))}${delayPill(d.train.delayMinutes)}</div>
-      <section class="card loc-card">
-        <p class="kicker" style="margin:0">${esc(t('currentLocation'))}</p>
-        <div class="big">${esc(locText)}</div>
-        <div class="small ${s.map?.kind === 'estimated' ? 'est' : 'muted'}">${esc(kindText)}</div>
-        <div class="progress" aria-label="${esc(t('progress'))}"><span style="width:${Number.isFinite(prog.percent) ? prog.percent : 0}%"></span></div>
-        <div class="row between small muted"><span>${esc(t('travelled'))}: <b>${esc(km(prog.travelledKm))}</b></span><span>${Number.isFinite(prog.percent) ? prog.percent + '%' : ''}</span><span>${esc(t('remaining'))}: <b>${esc(km(prog.remainingKm))}</b></span></div>
-        <div class="stats">
-          <div class="stat"><small>${esc(t('prevStation'))}</small><b>${esc(nm(loc.previous) || '—')}</b></div>
-          <div class="stat"><small>${esc(t('nextStation'))}</small><b>${esc(nm(loc.next) || '—')}</b></div>
-          <div class="stat"><small>${esc(t('nextHalt'))}</small><b>${esc(s.nextHalt?.name || '—')}</b></div>
-          <div class="stat"><small>${esc(t('expArrival'))}</small><b class="${nhArrKind}">${esc(fmtIso(nhArr) || '—')}</b></div>
-          <div class="stat"><small>${esc(t('expDeparture'))}</small><b class="${nextHalt?.departure?.expected ? 'est' : ''}">${esc(fmtIso(nhDep) || '—')}</b></div>
-          <div class="stat"><small>${esc(t('delay'))}</small><b>${Number.isFinite(d.train.delayMinutes) ? d.train.delayMinutes + ' ' + esc(t('min')) : '—'}</b></div>
-          <div class="stat"><small>${esc(t('speed'))}</small><b>${Number.isFinite(loc.speedKmh) ? loc.speedKmh + ' km/h' : esc(t('notAvailable'))}</b></div>
-          <div class="stat"><small>${esc(t('lastStation'))}</small><b>${esc(loc.lastReportedStation || '—')}</b></div>
+      html += `<div class="lloc"><p class="kicker">${esc(t('currentLocation'))}</p><div class="where">${esc(t('notAvailable'))}</div><div class="upd muted">${esc(t('notLive'))}</div><div class="upd muted tiny">${esc(t('journeyDateHint'))}</div></div>${dateBar}
+        <button class="cta" id="view-route" type="button">${esc(t('viewRoute'))}</button>${moreLinks()}`;
+      panel.innerHTML = html;
+    } else {
+      const st = d.stations || [];
+      const curI = st.findIndex(x => x.isCurrent);
+      const lastI = curI >= 0 ? curI : st.reduce((m, x, i) => ['departed', 'arrived', 'skipped'].includes(x.rawStatus) ? i : m, -1);
+      const nh = s.nextHalt ? st.find(x => x.code === s.nextHalt.code) || s.nextHalt : null;
+      const mid = lastI > 0 ? st[lastI] : null;
+      const nodes = [[st[0], t('departedLbl')], [mid, curI >= 0 && loc.near?.proximity === 'at' ? t('atLbl') : t('passedLbl')], [nh, t('nextLbl2')]]
+        .filter(([x], i, a) => x?.code && a.findIndex(([y]) => y?.code === x.code) === i);
+      const where = loc.near?.stationName || mid?.name || loc.lastReportedStation || st[0]?.name || t('notAvailable');
+      const nhArr = nh?.arrival?.actual || nh?.arrival?.expected || nh?.arrival?.scheduled || null;
+      const nhDelay = Number.isFinite(nh?.delayArrival) ? nh.delayArrival : delay;
+      const pad = nodes.length === 3 ? '16.6%' : '25%';
+      html += `
+        <div class="lloc">
+          <p class="kicker">${esc(t('currentLocation'))}</p>
+          <div class="where">${g.pin}<span>${esc(where)}</span></div>
+          <div class="upd">${esc(t('lastUpdatedAgo', { t: ago(r.updatedAt) || '—' }))}</div>
+          ${s.map?.kind === 'estimated' ? `<div class="est-note">${esc(t('mapEstimated'))}</div>` : ''}
+          ${!s.fresh ? `<div class="est-note">${esc(t('staleWarn'))}</div>` : ''}
+          ${nodes.length > 1 ? `<div class="track3" style="grid-template-columns:repeat(${nodes.length},1fr);--pad:${pad}">${nodes.map(([x, lbl]) => `<div><i></i><b>${esc(x.code)}</b><small>(${esc(lbl)})</small></div>`).join('')}</div>` : ''}
         </div>
-      </section>
-      <section class="card">
-        <div class="legend"><span><i style="background:#64748b"></i>${esc(t('legendPassed'))}</span><span><i style="background:#22c55e"></i>${esc(t('legendCurrent'))}</span><span><i style="background:#f59e0b"></i>${esc(t('legendNext'))}</span><span><i style="background:#93c5fd"></i>${esc(t('legendUpcoming'))}</span><span class="act">${esc(t('act'))}</span><span class="est">${esc(t('exp'))}</span></div>
-        <button class="btn btn-sm" id="toggle-passed" type="button">${esc(t('showFullRoute'))}</button>
-        <div id="tl" style="margin-top:8px">${timelineHTML(d.stations, s.nextHalt?.code, board, false)}</div>
-      </section>`;
-    let full = false;
-    $('#toggle-passed').onclick = () => { full = !full; $('#toggle-passed').textContent = full ? t('hidePassed') : t('showFullRoute'); $('#tl').innerHTML = timelineHTML(d.stations, s.nextHalt?.code, board, full); };
-    autoRefresh(async () => { try { state.live = null; await renderLive(panel, true); } catch { /* keep last data */ } });
+        <div class="lpair">
+          <div><small>${esc(t('nextStation'))}</small><b>${nh ? `${esc(nh.name)} (${esc(nh.code)})` : '—'}</b></div>
+          <div><small>${esc(t('eta'))}</small><b>${esc(fmt12(nhArr) || '—')}</b>${Number.isFinite(nhDelay) ? (nhDelay > 5 ? `<span class="late">${esc(t('lateParen', { m: nhDelay }))}</span>` : `<span class="ok">${esc(t('onTimeParen'))}</span>`) : ''}</div>
+        </div>
+        <button class="cta" id="view-route" type="button">${esc(t('viewRoute'))}</button>
+        ${dateBar}${moreLinks()}`;
+      panel.innerHTML = html;
+      autoRefresh(async () => { try { state.live = null; await renderLive(panel, true); } catch { /* keep last data */ } });
+    }
+    panel.insertAdjacentHTML('beforeend', `<div class="lfoot"><img class="hero-img" src="assets/images/ui/hero-live.jpg" alt="" width="1068" height="393"></div>`);
+    $('#view-route').onclick = () => setTab('route');
+    $('#jd').onchange = () => { date = $('#jd').value || todayIST(); state.live = null; const p = new URLSearchParams({ ...Object.fromEntries(params), tab: 'live', date }); history.replaceState(null, '', `#train/${number}?${p}`); renderTab('live'); };
+    wireLinks(panel);
   }
 
   async function renderRoute(panel) {
@@ -500,7 +550,9 @@ pages.train = async ({ parts, params }) => {
     let haltsOnly = true;
     const draw = () => {
       const rows = sc.route.filter(s => !haltsOnly || s.isHalt !== false);
-      panel.innerHTML = `<section class="card">
+      const lv = state.live?.data;
+      const liveTl = lv?.live && lv.stations?.length ? `<section class="card"><div class="legend"><span><i style="background:#22c55e"></i>${esc(t('legendPassed'))}</span><span><i style="background:#fbbf24"></i>${esc(t('legendNext'))}</span><span><i style="background:#5aa2ff"></i>${esc(t('legendUpcoming'))}</span><span class="act">${esc(t('act'))}</span><span class="est">${esc(t('exp'))}</span></div>${timelineHTML(lv.stations, lv.summary?.nextHalt?.code, board, true)}</section>` : '';
+      panel.innerHTML = liveTl + `<section class="card">
         <div class="row between wrap"><h2 style="margin:0">${esc(t('tabRoute'))}</h2><div class="filters" style="margin:0"><button aria-pressed="${haltsOnly}" data-h="1">${esc(t('haltsOnly'))}</button><button aria-pressed="${!haltsOnly}" data-h="0">${esc(t('allStations'))}</button></div></div>
         <div class="table-wrap" style="margin-top:10px"><table class="sched"><thead><tr><th>#</th><th>${esc(t('station'))}</th><th>${esc(t('arr'))}</th><th>${esc(t('dep'))}</th><th>${esc(t('halt'))}</th><th>${esc(t('day'))}</th><th>${esc(t('km'))}</th><th>${esc(t('platform'))}</th></tr></thead><tbody>
         ${rows.map((s, i) => `<tr class="${s.isHalt === false ? 'pass' : ''}"><td>${s.sequence ?? i + 1}</td><td><b>${esc(s.name)}</b> <span class="tiny muted">${esc(s.code)}</span>${s.segmentKm ? `<div class="tiny muted">+${esc(s.segmentKm)} ${esc(t('km'))}</div>` : ''}</td>
@@ -644,7 +696,7 @@ async function loadCoaches(number, stationCode, out) {
   } catch (e) { out.innerHTML = e.status === 404 ? `<div class="empty">${esc(t('coachUnavailable'))}</div>` : errorBox(e); }
 }
 pages.coach = ({ params }) => {
-  view.innerHTML = `<h1>${esc(t('fCoach'))}</h1><form class="card form-grid" id="cf">
+  view.innerHTML = `<form class="card form-grid" id="cf">
     <div><label class="lbl" for="ct">${esc(t('trainPh'))}</label><input class="input" id="ct" inputmode="numeric" maxlength="5" placeholder="12301" value="${esc(params.get('train') || '')}"></div>
     <div class="ac"><label class="lbl" for="cst">${esc(t('coachStation'))}</label><input class="input" id="cst" placeholder="${esc(t('stationPh'))}"></div>
     <button class="btn btn-green btn-block">${esc(t('viewCoaches'))}</button><div id="cr"></div></form>`;
@@ -669,7 +721,7 @@ function boardStatus(r) {
 pages.station = ({ params }) => {
   const code = (params.get('code') || '').toUpperCase();
   const tab = params.get('tab') === 'nonstop' ? 'nonstop' : 'arr';
-  view.innerHTML = `<h1>${esc(t('stationTitle'))}</h1>
+  view.innerHTML = `
     <form class="card" id="stf"><div class="row"><div class="ac grow"><input class="input" id="st" placeholder="${esc(t('stationPh'))}" aria-label="${esc(t('station'))}"></div><button class="btn btn-primary" style="min-height:50px">${icon.search}</button></div></form>
     <div id="sb"></div>`;
   const sp = stationPicker($('#st'), { onPick: s => go('#station?' + qs({ code: s.code, tab })) });
@@ -760,23 +812,48 @@ pages.station = ({ params }) => {
 };
 
 /* ───────────────────────── STATION SEARCH ───────────────────────── */
-pages.stations = () => {
-  view.innerHTML = `<h1>${esc(t('stationSearchTitle'))}</h1>
-    <div class="card"><div class="ac"><label class="lbl" for="ss">${esc(t('stationPh'))}</label><input class="input" id="ss" placeholder="Achalda, ULD, Etawah, CNB…"></div></div><div id="ssr"></div>`;
-  const show = s => {
-    $('#ssr').innerHTML = `<section class="card"><h2>${esc(s.name)} <span class="tnum">(${esc(s.code)})</span></h2>${s.city ? `<p class="muted small">${esc(s.city)}</p>` : ''}
-      <div class="row wrap"><a class="btn btn-green" href="#station?${qs({ code: s.code })}">${esc(t('openBoard'))}</a><a class="btn" href="#station?${qs({ code: s.code, tab: 'nonstop' })}">${esc(t('tabNonStop'))}</a>
-      <button class="btn" id="as-from" type="button">${esc(t('setFrom'))}</button><button class="btn" id="as-to" type="button">${esc(t('setTo'))}</button></div></section>`;
-    const setRoute = which => { const lr = readJSON('rt-last-route', {}) || {}; lr[which] = s; store.set('rt-last-route', JSON.stringify(lr)); go('#home'); };
-    $('#as-from').onclick = () => setRoute('from'); $('#as-to').onclick = () => setRoute('to');
+pages.stations = ({ params } = {}) => {
+  view.innerHTML = `<div class="sbar">${g.search}<input id="ss" placeholder="${esc(t('stationPh'))}" aria-label="${esc(t('stationPh'))}" autocomplete="off" value="${esc(params?.get('q') || '')}"><button type="button" id="ssx" aria-label="${esc(t('clear'))}">${g.x}</button></div><div class="slist" id="ssr"></div>`;
+  const input = $('#ss'), out = $('#ssr');
+  let timer, ctl, rows = [];
+  const draw = (list, header = '') => {
+    rows = list;
+    out.innerHTML = (header ? `<p class="tiny muted" style="margin:2px 4px">${esc(header)}</p>` : '') + (list.length ? list.map((s, i) => `
+      <div><button class="srow" type="button" data-i="${i}">${g.pin}<span class="grow"><b>${esc(s.name)}<br>(${esc(s.code)})</b>${s.city && s.city !== s.name ? `<small>${esc(s.city)}</small>` : ''}</span></button><div class="sacts" id="sa-${i}" hidden></div></div>`).join('') : `<div class="empty">${esc(t('noResults'))}</div>`);
+    $$('.srow', out).forEach(b => b.onclick = () => {
+      const i = Number(b.dataset.i), s = rows[i], box = $('#sa-' + i);
+      rememberStation(s);
+      if (!box.hidden) { box.hidden = true; return; }
+      $$('.sacts', out).forEach(x => { x.hidden = true; });
+      box.innerHTML = `<a class="btn btn-sm btn-green" href="#station?${qs({ code: s.code })}">${esc(t('openBoard'))}</a><a class="btn btn-sm" href="#station?${qs({ code: s.code, tab: 'nonstop' })}">${esc(t('tabNonStop'))}</a><button class="btn btn-sm" type="button" data-set="from">${esc(t('setFrom'))}</button><button class="btn btn-sm" type="button" data-set="to">${esc(t('setTo'))}</button>`;
+      box.hidden = false;
+      $$('[data-set]', box).forEach(x => x.onclick = () => { const lr = readJSON('rt-last-route', {}) || {}; lr[x.dataset.set] = s; store.set('rt-last-route', JSON.stringify(lr)); go('#home'); });
+    });
   };
-  stationPicker($('#ss'), { onPick: show });
-  $('#ss').focus();
+  const run = () => {
+    clearTimeout(timer);
+    const q = input.value.trim();
+    $('#ssx').hidden = !q;
+    if (q.length < 2) { const recent = readJSON(STATIONS_KEY, []); recent.length ? draw(recent, t('recentStations')) : (out.innerHTML = ''); return; }
+    timer = setTimeout(async () => {
+      ctl?.abort(); ctl = new AbortController();
+      out.innerHTML = skeleton(3);
+      try {
+        const r = await api.stations(q, ctl.signal);
+        const seen = new Set();
+        draw(r.data.filter(s => s.code && !seen.has(s.code) && seen.add(s.code)).slice(0, 20));
+      } catch (e) { if (e?.name !== 'AbortError') out.innerHTML = errorBox(e); }
+    }, 300);
+  };
+  input.addEventListener('input', run);
+  $('#ssx').onclick = () => { input.value = ''; run(); input.focus(); };
+  run();
+  input.focus();
 };
 
 /* ───────────────────────── RUNNING BETWEEN STATIONS ───────────────────────── */
 pages.running = ({ params }) => {
-  view.innerHTML = `<h1>${esc(t('runningTitle'))}</h1>
+  view.innerHTML = `
     <form class="card form-grid" id="rf"><p class="notice" style="margin:0">${esc(t('runningNote'))}</p>
     <div class="route-grid"><div class="ac"><label class="lbl" for="rfrom">${esc(t('from'))}</label><input class="input" id="rfrom" placeholder="${esc(t('stationPh'))}"></div>
     <button type="button" class="swap-btn" id="rswap" aria-label="${esc(t('swap'))}">${icon.swap}</button>
@@ -820,33 +897,43 @@ pages.running = ({ params }) => {
 
 /* ───────────────────────── TRIP PLANNER ───────────────────────── */
 pages.trip = ({ params }) => {
-  view.innerHTML = `<h1>${esc(t('tripTitle'))}</h1>
-    <form class="card form-grid" id="tf">
-      <div class="route-grid"><div class="ac"><label class="lbl" for="tfrom">${esc(t('from'))}</label><input class="input" id="tfrom" placeholder="${esc(t('stationPh'))}"></div>
-      <button type="button" class="swap-btn" id="tswap" aria-label="${esc(t('swap'))}">${icon.swap}</button>
-      <div class="ac"><label class="lbl" for="tto">${esc(t('to'))}</label><input class="input" id="tto" placeholder="${esc(t('stationPh'))}"></div></div>
-      <div><label class="lbl" for="tdate">${esc(t('boardingDate'))}</label><input class="input" type="date" id="tdate" min="${todayIST()}" value="${esc(params.get('date') || todayIST())}"></div>
-      <button class="btn btn-green btn-block">${esc(t('planTrip'))}</button></form><div id="tr"></div>`;
+  let date = params.get('date') || store.get('rt-date') || todayIST();
+  if (date < todayIST()) date = todayIST();
+  view.innerHTML = `
+    <form id="tf" novalidate>
+      <div class="tripbox"><div class="tb">
+        <div class="tb-row ac">${g.pin}<span class="grow"><small>${esc(t('fromShort'))}</small><input id="tfrom" placeholder="${esc(t('stationPh'))}" aria-label="${esc(t('from'))}"></span></div>
+        <div class="tb-row ac">${g.pin}<span class="grow"><small>${esc(t('toShort'))}</small><input id="tto" placeholder="${esc(t('stationPh'))}" aria-label="${esc(t('to'))}"></span></div>
+      </div><button type="button" class="swap-round" id="tswap" aria-label="${esc(t('swap'))}">${g.swap}</button></div>
+      <div class="jdrow"><span>${g.pin}${esc(t('journeyDateLbl'))}</span><span>${g.cal}<b id="tdate-text"></b></span><input type="date" id="tdate" min="${todayIST()}" value="${esc(date)}" aria-label="${esc(t('journeyDateLbl'))}"></div>
+      <button class="cta">${g.sparkle}<span>${esc(t('planMyTrip'))}</span></button>
+    </form>
+    <div id="tr"></div>
+    <div class="tripfoot"><img class="hero-img" src="assets/images/ui/hero-trip.jpg" alt="" width="1023" height="189"></div>`;
   const a = stationPicker($('#tfrom')), b = stationPicker($('#tto'));
-  if (params.get('from')) a.set(knownStation(params.get('from'))); if (params.get('to')) b.set(knownStation(params.get('to')));
+  const last = readJSON('rt-last-route', null);
+  if (params.get('from')) a.set(knownStation(params.get('from'))); else if (last?.from) a.set(last.from);
+  if (params.get('to')) b.set(knownStation(params.get('to'))); else if (last?.to) b.set(last.to);
   $('#tswap').onclick = () => { const x = a.get(), y = b.get(); a.set(y); b.set(x); };
+  const showDate = () => { $('#tdate-text').textContent = longDate(date); };
+  $('#tdate').onchange = () => { if ($('#tdate').value) date = $('#tdate').value; showDate(); };
+  $('#tdate').closest('.jdrow').addEventListener('click', e => { if (e.target.id !== 'tdate') { try { $('#tdate').showPicker(); } catch { $('#tdate').focus(); } } });
+  showDate();
   $('#tf').onsubmit = async e => {
     e.preventDefault();
     const out = $('#tr');
     const [x, y] = await Promise.all([resolveStation($('#tfrom')), resolveStation($('#tto'))]).catch(() => [null, null]);
     if (!x || !y) { out.innerHTML = `<p class="error-box small">${esc(t('pickFromList'))}</p>`; return; }
     if (x.code === y.code) { out.innerHTML = `<p class="error-box small">${esc(t('sameStations'))}</p>`; return; }
-    const date = $('#tdate').value || todayIST();
     history.replaceState(null, '', '#trip?' + qs({ from: x.code, to: y.code, date }));
     addHistory({ type: 'trip', label: `${x.name} → ${y.name} · ${date}`, hash: '#trip?' + qs({ from: x.code, to: y.code, date }) });
     out.innerHTML = skeleton(4);
     try {
-      const r = await api.trip(x.code, y.code, date);
-      const d = r.data;
-      out.innerHTML = `<h2>${esc(t('directTrains'))} (${d.trains.length})</h2>${d.trains.length ? `<div class="list">${d.trains.map(z => trainRow(z, date)).join('')}</div>` : `<div class="empty">${esc(t('notRunningOnDate'))}</div>`}
-        <h2 style="margin-top:18px">${esc(t('connections'))}</h2>${d.connections?.length ? `<div class="list">${d.connections.map(c => `<div class="item">
+      const d = (await api.trip(x.code, y.code, date)).data;
+      out.innerHTML = `<h2 class="sec-title">${esc(t('directTrains'))} (${d.trains.length})</h2>${d.trains.length ? `<div class="list">${d.trains.map((z, i) => trainRow(z, date, i)).join('')}</div>` : `<div class="empty">${esc(t('notRunningOnDate'))}</div>`}
+        <h2 class="sec-title">${esc(t('connections'))}</h2>${d.connections?.length ? `<div class="list">${d.connections.map(c => `<div class="item">
           <div class="row between"><b>${esc(dur(c.totalDurationMinutes))}</b><span class="small muted">${esc(km(c.totalDistanceKm))}</span></div>
-          ${c.legs.map((l, i) => `<div style="margin-top:8px"><a href="#train/${esc(l.train.number)}" class="tnum">${esc(l.train.number)}</a> · ${esc(l.train.name)}<div class="small muted">${esc(l.from.name || l.from.code || '')} ${esc(l.from.time || '')} → ${esc(l.to.name || l.to.code || '')} ${esc(l.to.time || '')}</div></div>${c.transfers[i] ? `<div class="small est">↳ ${esc(t('changeAt'))} ${esc(c.transfers[i].station || '')}${Number.isFinite(c.transfers[i].waitMinutes) ? ` · ${esc(t('wait'))} ${dur(c.transfers[i].waitMinutes)}` : ''}</div>` : ''}`).join('')}</div>`).join('')}</div>` : `<div class="empty">${esc(t('noConnections'))}</div>`}`;
+          ${c.legs.map((l, i) => `<div style="margin-top:8px"><a href="#train/${esc(l.train.number)}" class="tnum">${esc(l.train.number)}</a> - ${esc(l.train.name)}<div class="small muted">${esc(l.from.name || l.from.code || '')} ${esc(l.from.time || '')} → ${esc(l.to.name || l.to.code || '')} ${esc(l.to.time || '')}</div></div>${c.transfers[i] ? `<div class="small est">↳ ${esc(t('changeAt'))} ${esc(c.transfers[i].station || '')}${Number.isFinite(c.transfers[i].waitMinutes) ? ` · ${esc(t('wait'))} ${dur(c.transfers[i].waitMinutes)}` : ''}</div>` : ''}`).join('')}</div>`).join('')}</div>` : `<div class="empty">${esc(t('noConnections'))}</div>`}`;
     } catch (err) { out.innerHTML = errorBox(err); }
   };
   if (params.get('from') && params.get('to')) $('#tf').requestSubmit();
@@ -855,12 +942,13 @@ pages.trip = ({ params }) => {
 /* ───────────────────────── PNR ───────────────────────── */
 const OFFICIAL_PNR = 'https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html?locale=en';
 pages.pnr = () => {
-  view.innerHTML = `<h1>${esc(t('pnrTitle'))}</h1>
-    <form class="card form-grid" id="pf" autocomplete="off">
-      <div><label class="lbl" for="pn">${esc(t('pnrPh'))}</label><input class="input" id="pn" inputmode="numeric" maxlength="10" pattern="\\d{10}" placeholder="1234567890" autocomplete="off"></div>
-      <button class="btn btn-green btn-block">${esc(t('checkPnr'))}</button>
-      <a class="btn btn-block" href="${OFFICIAL_PNR}" target="_blank" rel="noopener noreferrer">${esc(t('pnrOfficial'))} ↗</a>
-      <p class="notice" style="margin:0">${esc(t('pnrNote'))}</p></form><div id="pr"></div>`;
+  view.innerHTML = `
+    <form id="pf" autocomplete="off" novalidate>
+      <div class="pnr-in"><label for="pn">${esc(t('pnrEnter'))}</label><input id="pn" inputmode="numeric" maxlength="10" pattern="\\d{10}" placeholder="${esc(t('pnrExample'))}" autocomplete="off"></div>
+      <button class="cta">${esc(t('checkStatus'))}</button>
+    </form>
+    <div id="pr"></div>
+    <p class="tiny muted" style="text-align:center">${esc(t('pnrNote'))} <a href="${OFFICIAL_PNR}" target="_blank" rel="noopener noreferrer">${esc(t('pnrOfficial'))} ↗</a></p>`;
   $('#pn').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10); });
   $('#pf').onsubmit = async e => {
     e.preventDefault();
@@ -869,25 +957,47 @@ pages.pnr = () => {
     out.innerHTML = skeleton(2);
     try {
       const d = (await api.pnr(v)).data;
-      out.innerHTML = `<section class="card"><h2>${d.train.number ? `<span class="tnum">${esc(d.train.number)}</span> · ` : ''}${esc(d.train.name || '')}</h2>
-        <dl class="kv"><dt>${esc(t('boardingDate'))}</dt><dd>${esc(d.journey.date || '—')}</dd><dt>Class</dt><dd>${esc(d.journey.class || '—')}</dd><dt>Quota</dt><dd>${esc(d.journey.quota || '—')}</dd>
-        <dt>${esc(t('from'))}</dt><dd>${esc(d.train.boardingPoint?.name || d.train.source?.name || '—')}</dd><dt>${esc(t('to'))}</dt><dd>${esc(d.train.reservationUpto?.name || d.train.destination?.name || '—')}</dd>
-        <dt>${esc(t('chart'))}</dt><dd>${esc(d.charting.isPrepared ? t('prepared') : t('notPrepared'))}</dd></dl>
-        <div class="list" style="margin-top:12px">${d.passengers.map(p => `<div class="item" style="cursor:default"><div class="row between"><b>${esc(t('passenger'))} ${p.number}</b>${p.confirmed ? pill('green', 'CNF') : p.rac ? pill('orange', 'RAC') : p.waitlisted ? pill('red', 'WL') : p.cancelled ? pill('grey', 'CAN') : ''}</div>
-          <div class="small">${esc(t('booking'))}: ${esc(p.bookingStatus || '—')} · ${esc(t('current'))}: <b>${esc(p.currentStatus || '—')}</b>${p.coach ? ` · ${esc(p.coach)}/${esc(p.berth ?? '')} ${esc(p.berthCode || '')}` : ''}</div></div>`).join('')}</div>
-        <p class="notice">${esc(t('pnrNote'))}</p></section>`;
+      const ps = d.passengers || [];
+      const [cls, label] = ps.length && ps.every(p => p.confirmed) ? ['', t('confirmed')] : ps.some(p => p.waitlisted) ? ['wl', t('waitlisted')] : ps.some(p => p.rac) ? ['rac', 'RAC'] : ps.length && ps.every(p => p.cancelled) ? ['mix', t('cancelledLbl')] : ['mix', ps[0]?.currentStatus || '—'];
+      const jd = /^\d{4}-\d{2}-\d{2}$/.test(d.journey.date || '') ? longDate(d.journey.date) : (d.journey.date || '—');
+      out.innerHTML = `<section class="pnr-res">
+        <div class="pn"><span>${esc(d.pnrNumber || v)}</span><span class="stt ${cls}">${esc(label)}</span></div>
+        <div class="ln"><b>${esc(t('trainLbl'))}:</b> ${esc(d.train.number || '')}${d.train.name ? ' - ' + esc(d.train.name) : ''}</div>
+        <div class="ln"><b>${esc(t('dateLbl'))}:</b> ${esc(jd)}</div>
+        <div class="cs">${esc(t('currentStatus'))}</div>
+        <div class="chart ${d.charting.isPrepared ? '' : 'no'}">${d.charting.isPrepared ? g.check : g.clock}<span>${esc(d.charting.isPrepared ? t('chartPrepared') : t('chartNotPrepared'))}</span></div>
+      </section>
+      <div class="list">${ps.map(p => `<div class="item" style="cursor:default"><div class="row between"><b>${esc(t('passenger'))} ${p.number}</b>${p.confirmed ? pill('green', 'CNF') : p.rac ? pill('orange', 'RAC') : p.waitlisted ? pill('red', 'WL') : p.cancelled ? pill('grey', 'CAN') : ''}</div>
+        <div class="small" style="margin-top:4px">${esc(t('booking'))}: ${esc(p.bookingStatus || '—')} · ${esc(t('current'))}: <b>${esc(p.currentStatus || '—')}</b>${p.coach ? ` · ${esc(p.coach)}/${esc(p.berth ?? '')} ${esc(p.berthCode || '')}` : ''}</div></div>`).join('')}</div>
+      <dl class="kv card" style="margin-top:12px"><dt>Class</dt><dd>${esc(d.journey.class || '—')}</dd><dt>Quota</dt><dd>${esc(d.journey.quota || '—')}</dd>
+        <dt>${esc(t('from'))}</dt><dd>${esc(d.train.boardingPoint?.name || d.train.source?.name || '—')}</dd><dt>${esc(t('to'))}</dt><dd>${esc(d.train.reservationUpto?.name || d.train.destination?.name || '—')}</dd></dl>`;
     } catch (err) { out.innerHTML = errorBox(err) + `<p style="text-align:center"><a class="btn" href="${OFFICIAL_PNR}" target="_blank" rel="noopener noreferrer">${esc(t('pnrOfficial'))} ↗</a></p>`; }
   };
 };
 
-/* ───────────────────────── MORE / SETTINGS ───────────────────────── */
+/* ───────────────────────── MORE / SETTINGS / ABOUT / HELPLINE ───────────────────────── */
 pages.more = () => {
   const cfg = window.RAIL_CONFIG || {};
-  view.innerHTML = `<h1>${esc(t('more'))}</h1>
-    <section class="card"><div class="features">
-      ${[['#pnr', icon.pnr, 'fPnr'], ['#coach', icon.coach, 'fCoach'], ['#trip', icon.plan, 'fTrip'], ['#running', icon.route, 'fRunning'], ['#stations', icon.search, 'fStationSearch']].map(([h, ic, k]) => `<a class="feature" href="${h}"><span class="ico">${ic}</span><span><b>${esc(t(k))}</b></span></a>`).join('')}
-    </div></section>
-    <section class="card"><h2>${esc(t('settings'))}</h2>
+  view.innerHTML = `<div class="mtiles">
+    <a class="mtile" href="#about">${g.train}<span>${esc(t('aboutIR'))}</span></a>
+    <a class="mtile" href="#helpline">${g.phone}<span>${esc(t('helpline'))}</span></a>
+    <a class="mtile" href="#settings">${g.gear}<span>${esc(t('settings'))}</span></a>
+    <button class="mtile" type="button" id="share">${g.share}<span>${esc(t('shareApp'))}</span></button>
+    <a class="mtile" href="${esc(cfg.rateUrl || 'https://github.com/ayush12345king/rail-traffic')}" target="_blank" rel="noopener noreferrer">${g.star}<span>${esc(t('rateUs'))}</span></a>
+    <a class="mtile" href="${esc(cfg.feedbackUrl || 'https://github.com/ayush12345king/rail-traffic/issues/new')}" target="_blank" rel="noopener noreferrer">${g.chat}<span>${esc(t('feedback'))}</span></a>
+  </div>`;
+  $('#share').onclick = async () => {
+    const url = location.href.split('#')[0];
+    try {
+      if (navigator.share) await navigator.share({ title: 'Rail Traffic – Indian Rail Live', url });
+      else { await navigator.clipboard.writeText(url); toast(t('linkCopied')); }
+    } catch { /* share sheet closed */ }
+  };
+};
+pages.settings = () => {
+  const cfg = window.RAIL_CONFIG || {};
+  view.innerHTML = `
+    <section class="card">
       <label class="switch-row"><span>${esc(t('language'))}</span><select class="input" id="lang" style="max-width:150px;min-height:40px"><option value="en">English</option><option value="hi">हिंदी</option></select></label>
       <label class="switch-row"><span>${esc(t('theme'))}</span><input type="checkbox" id="theme"></label>
       <label class="switch-row"><span>${esc(t('autoRefresh'))}</span><input type="checkbox" id="auto"></label>
@@ -895,7 +1005,6 @@ pages.more = () => {
       <p class="tiny muted">${esc(t('serverHint'))}</p><button class="link-btn" type="button" id="srv-reset">${esc(t('resetServer'))}</button><p id="srv-msg" class="small" role="status"></p></form>
     </section>
     <section class="card"><div class="row between"><h2 style="margin:0">${esc(t('history'))}</h2><button class="link-btn" id="clear-hist" type="button">${esc(t('clear'))}</button></div><div class="history" id="hist" style="margin-top:8px"></div></section>
-    <section class="card"><h2>${esc(t('officialSites'))}</h2><div class="row wrap"><a class="btn btn-sm" href="${OFFICIAL_PNR}" target="_blank" rel="noopener noreferrer">Indian Railways PNR ↗</a><a class="btn btn-sm" href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener noreferrer">NTES ↗</a><a class="btn btn-sm" href="https://www.irctc.co.in/" target="_blank" rel="noopener noreferrer">IRCTC ↗</a></div></section>
     <section class="card"><h2>${esc(t('about'))}</h2><p class="small">${esc(t('version'))} ${esc(cfg.version || '')}</p><p class="small muted">${esc(t('disclaimer'))}</p></section>`;
   $('#lang').value = getLang();
   $('#lang').onchange = () => { setLang($('#lang').value); applyStatic(); route(); };
@@ -912,6 +1021,17 @@ pages.more = () => {
   renderHistory($('#hist'));
   $('#clear-hist').onclick = () => { clearHistory(); renderHistory($('#hist')); };
 };
+pages.about = () => {
+  const links = [['https://indianrailways.gov.in/', 'Indian Railways'], ['https://enquiry.indianrail.gov.in/mntes/', 'NTES'], [OFFICIAL_PNR, 'PNR Enquiry'], ['https://www.irctc.co.in/', 'IRCTC'], ['https://railmadad.indianrailways.gov.in/', 'Rail Madad']];
+  view.innerHTML = `<section class="card"><h2>${esc(t('officialSites'))}</h2><div class="slist">${links.map(([u, n]) => `<a class="srow" href="${u}" target="_blank" rel="noopener noreferrer">${g.train}<span class="grow"><b>${esc(n)}</b><small>${esc(new URL(u).host)}</small></span>${g.chev}</a>`).join('')}</div></section>
+    <p class="small muted" style="padding:0 4px">${esc(t('disclaimer'))}</p>`;
+};
+pages.helpline = () => {
+  view.innerHTML = `<section class="card"><div class="helpline"><a class="num" href="tel:139">139</a><div><b>Rail Madad</b><div class="small muted">${esc(t('helpline139'))}</div></div></div>
+      <ul class="small" style="margin:12px 0 0;padding-left:18px;line-height:1.7">${['help1', 'help2', 'help4', 'help5', 'help6', 'help7', 'help9', 'helpStar'].map(k => `<li>${esc(t(k))}</li>`).join('')}</ul>
+      <a class="cta" href="tel:139" style="margin-top:14px">${g.phone}<span>${esc(t('call139'))}</span></a>
+      <p class="tiny muted">${esc(t('helplineSource'))} <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1703201" target="_blank" rel="noopener noreferrer">PIB ↗</a></p></section>`;
+};
 
 /* ───────────────────────── boot ───────────────────────── */
 function applyTheme() { document.documentElement.dataset.theme = store.get('rt-theme', 'dark') === 'light' ? 'light' : 'dark'; }
@@ -923,7 +1043,6 @@ api.onStatus(state => {
   else banner.hidden = true;
 });
 $('#back-btn').onclick = () => (history.length > 1 ? history.back() : go('#home'));
-$('#lang-btn').onclick = () => { setLang(getLang() === 'en' ? 'hi' : 'en'); applyStatic(); route(); };
 applyTheme(); setLang(getLang()); applyStatic();
 window.addEventListener('hashchange', route);
 route();

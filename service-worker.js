@@ -1,8 +1,8 @@
 // App-shell service worker. API responses and map tiles are never cached here.
-const CACHE = 'rail-traffic-v102';
+const CACHE = 'rail-traffic-v110';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'api.js', 'i18n.js', 'map.js', 'config.js', 'manifest.json',
   'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/images/brand-logo.png',
-  'assets/fonts/hindi-regular.woff2', 'assets/fonts/hindi-bold.woff2', 'assets/fonts/manrope-400.woff2', 'assets/fonts/manrope-600.woff2', 'assets/fonts/manrope-700.woff2', 'assets/fonts/manrope-800.woff2', 'assets/fonts/jetbrains-mono-700.woff2', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css'];
+  'assets/fonts/hindi-regular.woff2', 'assets/fonts/hindi-bold.woff2', 'assets/images/ui/hero-home.jpg', 'assets/images/ui/hero-train.jpg', 'assets/images/ui/hero-live.jpg', 'assets/images/ui/hero-trip.jpg', 'assets/images/ui/thumb-1.jpg', 'assets/images/ui/thumb-2.jpg', 'assets/images/ui/thumb-3.jpg', 'assets/images/ui/thumb-4.jpg', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('rail-traffic') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
